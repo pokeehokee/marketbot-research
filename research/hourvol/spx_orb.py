@@ -100,7 +100,7 @@ def load_candles(c, src, ticker, lo, hi):
     if src == "hist":
         paths.reverse()
     for p in paths:
-        d, e = net.get("kalshi", p, {"start_ts": lo, "end_ts": hi, "period_interval": 1})
+        d, e = net.get("kalshi", p, {"start_ts": int(lo), "end_ts": int(hi), "period_interval": 1})
         if d is not None:
             cs = [[x.get("end_period_ts"), cm.candle_close(x, "yes_bid"), cm.candle_close(x, "yes_ask")]
                   for x in d.get("candlesticks") or []]
@@ -178,7 +178,7 @@ def build(c, max_days):
                 continue
             if iv[1] < C * (1 - BAND) or iv[0] > C * (1 + BAND):
                 continue
-            cs = load_candles(c, src, m["ticker"], mark - 3600, b0[0] + 6.5 * 3600)
+            cs = load_candles(c, src, m["ticker"], int(mark - 3600), int(b0[0] + 6.5 * 3600))
             if cs is None:
                 continue
             mk.append({"ticker": m["ticker"], "iv": iv, "yes": m["result"] == "yes", "cs": cs})

@@ -1,7 +1,7 @@
-FORWARD TEST from 2026-11-28: 670 whale events; verdict at >= 20 days and >= 300 entries per cell, interval 97.5%, both halves positive
-  taker (variant 1)              too few days
-                                 verdict: not yet (1 days, 318 entries)
-  maker, fee 0.0175 (variant 2)  too few days
-                                 verdict: not yet (1 days, 261 entries)
-  maker fill rate 261 of 318
-  daily (taker): 11-28 +3c
+FORWARD TEST from 2026-11-28: 1656 whale events; verdict at >= 20 days and >= 300 entries per cell, interval 97.5%, both halves positive
+  taker (variant 1)              too few days  halves -0.89c / +1.57c
+                                 verdict: not yet (2 days, 790 entries)
+  maker, fee 0.0175 (variant 2)  too few days  halves -0.23c / +2.34c
+                                 verdict: not yet (2 days, 613 entries)
+  maker fill rate 613 of 790
+  daily (taker): 11-28 -360c 11-29 +606c

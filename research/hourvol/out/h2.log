@@ -1,35 +1,43 @@
 yahoo ^GSPC: 729 trading days with a 09:30 first bar, 2024-01-02 to 2026-11-27
-39 days with a settled KXINX H1600 event; 1 trading days had none
-result vs expiration_value disagreements: 0 of 719 brackets
+  50 days built
+  100 days built
+  150 days built
+  200 days built
+  250 days built
+  300 days built
+  350 days built
+  400 days built
+444 days with a settled KXINX H1600 event; 285 trading days had none
+result vs expiration_value disagreements: 0 of 7565 brackets
 
 == 1. Does the first hour say where the close is, beyond what the 10:30 price already says? ==
-39 days with a readable book at 10:30 (0 too thin); quote age median 60s
-  all                          n   39  realised 0.564  market 0.513  diff +0.051 [-0.107, +0.198]
-  first hour up                n   20  realised 0.600  market 0.516  diff +0.084 [-0.122, +0.286]
-  first hour down              n   19  realised 0.526  market 0.509  diff +0.017 [-0.203, +0.231]
-  10:30 price in bottom third  n   14  realised 0.429  market 0.509  diff -0.080 [-0.325, +0.172]
-  middle third                 n   10  realised 0.800  market 0.526  diff +0.274 [-0.031, +0.483]
-  top third                    n   15  realised 0.533  market 0.508  diff +0.025 [-0.238, +0.288]
-  narrow opening range         n   13  realised 0.846  market 0.519  diff +0.327 [+0.103, +0.484]
-  wide opening range           n   13  realised 0.385  market 0.499  diff -0.114 [-0.362, +0.159]
-  corr(first-hour return, 10:30-to-close return) +0.184 [-0.356, +0.578]
+429 days with a readable book at 10:30 (15 too thin); quote age median 60s
+  all                          n  429  realised 0.541  market 0.529  diff +0.012 [-0.036, +0.060]
+  first hour up                n  217  realised 0.576  market 0.528  diff +0.048 [-0.016, +0.113]
+  first hour down              n  212  realised 0.505  market 0.530  diff -0.025 [-0.093, +0.040]
+  10:30 price in bottom third  n  140  realised 0.521  market 0.534  diff -0.012 [-0.095, +0.066]
+  middle third                 n  121  realised 0.570  market 0.531  diff +0.040 [-0.049, +0.127]
+  top third                    n  168  realised 0.536  market 0.524  diff +0.012 [-0.064, +0.088]
+  narrow opening range         n  143  realised 0.531  market 0.531  diff +0.001 [-0.081, +0.084]
+  wide opening range           n  143  realised 0.545  market 0.525  diff +0.021 [-0.063, +0.103]
+  corr(first-hour return, 10:30-to-close return) +0.028 [-0.152, +0.183]
 
 == 2. Trade the model at the ask, taker fee, lot 10, two embargoed folds ==
-  M0 fit on 18 days: b1 +0.000 b2 +0.000 a 0.855
-  M0 fit on 19 days: b1 +0.000 b2 +0.000 a 1.003
-  M0 range-scaled vol, no drift (control): 40 orders on 17 of 37 days, -3.04c/contract, $-0.33/day [-1.38, +0.69], lost 16 of 40 (implied 15.2)
-     log score vs the market on the realised bracket: -0.021 [-0.118, +0.071] (positive = model better)
+  M0 fit on 213 days: b1 +0.000 b2 +0.000 a 1.095
+  M0 fit on 214 days: b1 +0.000 b2 +0.000 a 0.915
+  M0 range-scaled vol, no drift (control): 611 orders on 292 of 427 days, -0.77c/contract, $-0.11/day [-0.54, +0.33], lost 270 of 611 (implied 272.2)
+     log score vs the market on the realised bracket: -0.007 [-0.063, +0.048] (positive = model better)
      DSR (N=93): 0.001
-  M1 fit on 18 days: b1 -1.239 b2 +1.946 a 0.806
-  M1 fit on 19 days: b1 -0.800 b2 +2.445 a 0.925
-  M1 + first-hour drift: 98 orders on 29 of 37 days, -2.94c/contract, $-0.78/day [-2.57, +0.96], lost 51 of 98 (implied 49.0)
-     log score vs the market on the realised bracket: -0.067 [-0.200, +0.068] (positive = model better)
+  M1 fit on 213 days: b1 +0.670 b2 -1.417 a 1.072
+  M1 fit on 214 days: b1 -0.196 b2 +0.512 a 0.912
+  M1 + first-hour drift: 725 orders on 314 of 427 days, -1.52c/contract, $-0.26/day [-0.74, +0.22], lost 351 of 725 (implied 347.9)
+     log score vs the market on the realised bracket: -0.021 [-0.077, +0.037] (positive = model better)
      DSR (N=93): 0.0
-  M1 - M0 (what the first hour adds): $-0.45/day [-2.04, +1.12]
+  M1 - M0 (what the first hour adds): $-0.15/day [-0.43, +0.13]
 
 == 3. Opening-range breakout: first later hourly close outside the range, buy the brackets beyond it ==
-31 breakout days of 39
-  all       n   31 close beyond the range 0.613  market 0.637  diff -0.024 [-0.188, +0.137]
-  upside    n   16 close beyond the range 0.562  market 0.619  diff -0.057 [-0.314, +0.196]
-  downside  n   15 close beyond the range 0.667  market 0.655  diff +0.012 [-0.202, +0.216]
-  buying every bracket beyond the range at the ask, per $1 of payout: -0.1757 [-0.3288, -0.0145] on 30 days (mean cost 0.575); halves -0.1414 / -0.1487
+350 breakout days of 444
+  all       n  350 close beyond the range 0.651  market 0.608  diff +0.044 [-0.005, +0.093]
+  upside    n  197 close beyond the range 0.665  market 0.617  diff +0.048 [-0.019, +0.112]
+  downside  n  153 close beyond the range 0.634  market 0.596  diff +0.038 [-0.040, +0.113]
+  buying every bracket beyond the range at the ask, per $1 of payout: -0.1512 [-0.2017, -0.1007] on 349 days (mean cost 0.554); halves -0.1310 / -0.1720

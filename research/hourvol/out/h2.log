@@ -1,0 +1,9 @@
+yahoo ^GSPC: 727 trading days with a 09:30 first bar, 2024-01-02 to 2026-11-27
+14 days with a settled KXINX H1600 event; 1 trading days had none
+result vs expiration_value disagreements: 0 of 0 brackets
+
+== 1. Does the first hour say where the close is, beyond what the 10:30 price already says? ==
+0 days with a readable book at 10:30 (14 too thin); quote age median 0s
+
+== 3. Opening-range breakout: first later hourly close outside the range, buy the brackets beyond it ==
+0 breakout days of 14

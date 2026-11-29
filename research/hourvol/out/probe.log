@@ -1,0 +1,102 @@
+cutoff {'market_positions_last_updated_ts': '2026-09-30T00:00:00Z', 'market_settled_ts': '2026-09-30T00:00:00Z', 'orders_updated_ts': '2026-11-15T00:00:00Z', 'trades_created_ts': '2026-09-30T00:00:00Z'} None
+KXINX None {'title': 'S&P 500 range', 'frequency': 'daily', 'fee_type': 'quadratic', 'fee_multiplier': 1, 'settlement_sources': [{'name': 'S&P Dow Jones Indices - S&P 500', 'url': 'https://www.spglobal.com/spdji/en/indices/equity/sp-500/#overview'}]}
+KXINXU None {'title': 'S&P 500 above/below', 'frequency': 'hourly', 'fee_type': 'quadratic', 'fee_multiplier': 1, 'settlement_sources': [{'name': 'S&P Dow Jones Indices - S&P 500', 'url': 'https://www.spglobal.com/spdji/en/indices/equity/sp-500/#overview'}]}
+KXINXD HTTP 404 {'title': None, 'frequency': None, 'fee_type': None, 'fee_multiplier': None, 'settlement_sources': None}
+KXINXY None {'title': 'S&P 500 yearly range', 'frequency': 'annual', 'fee_type': 'quadratic_with_maker_fees', 'fee_multiplier': 1, 'settlement_sources': [{'name': 'S&P Dow Jones Indices - S&P 500', 'url': 'https://www.spglobal.com/spdji/en/indices/equity/sp-500/#overview'}]}
+KXBTCD None {'title': 'Bitcoin price Above/below', 'frequency': 'hourly', 'fee_type': 'quadratic', 'fee_multiplier': 1, 'settlement_sources': [{'name': 'CF Benchmarks', 'url': 'https://www.cfbenchmarks.com/data/indices/BRTI?ref=blog.cfbenchmarks.com'}]}
+  series KXINXHUD one_off quadratic 1 INXHUD
+  series KXINXMAXMON monthly quadratic 1 Inx Max Monthly
+  series KXINXMAXY annual quadratic 1 S&P 500 max yearly
+  series KXINXVSINXEW annual quadratic 1 S&P 500 vs. S&P 500 Equal Weight
+  series KXINXMINMON monthly quadratic 1 INX Min Monthly
+  series KXINXPOS one_off quadratic 1 S&P500 Positive this year
+  series KXINXMAXM custom quadratic 1 S&P 500 Month Maximum
+  series KXINXDUD daily quadratic 1 INXDUD
+  series KXINXPARTYCOMBO one_off quadratic 1 2029 S&P 500 change × 2028 winner
+  series INXM monthly quadratic 1 S&P 500 range
+  series KXINXEU custom quadratic 1 S&P up after election
+  series KXINXME monthly quadratic 1 S&P 500 monthly range
+  series KXINXZ daily quadratic 1 S&P 500 up
+  series KXINXHIGH custom quadratic 1 When will the S&P hit an all time high
+  series INXZ daily quadratic 1 S&P 500 up
+  series KXINXDIRY annual quadratic 1 INXDIRY
+  series KXINXWUD weekly quadratic 1 INXWUD
+  series KXINXVSBTC annual quadratic 1 Will the S&P 500 outperform gold this year?
+  series KXME one_off quadratic 1 S&P/BMV IPC Index
+  series INXY annual quadratic 1 S&P 500 yearly range
+  series KXINXM monthly quadratic 1 S&P 500 range
+  series KXANTHROPICSECTOR one_off quadratic 1 ANTHROPIC Sector in S&P
+  series KXINXY annual quadratic_with_maker_fees 1 S&P 500 yearly range
+  series KXSPACEXSECTOR one_off quadratic 1 SPACEX Sector in S&P
+  series INXI hourly quadratic 1 S&P500 hourly
+  series KXINXVSNDQ100 weekly quadratic 1 S&P vs. NASDAQ
+  series KXINXMINY custom quadratic 1 S&P 500 max yearly
+  series KXINXEOYCLOSE annual quadratic 1 S&P 500 end of year price
+  series KXINXE custom quadratic 1 S&P election day
+  series KXINXEVENT custom quadratic 1 S&P 500 after economic events
+  series KXINXMAX2026 custom quadratic 1 Will the S&P 500 hit an all time high by June 2026?
+  series INXB custom quadratic 1 S&P 500 range
+  series KXINXI hourly quadratic 1 S&P500 hourly
+  series INXAB daily quadratic 1 S&P 500 close above/below
+  series INXU daily quadratic 1 S&P 500 above/below
+  series INXW weekly quadratic 1 S&P 500 range
+  series KXINXMD monthly quadratic 1 S&P 500 monthly above/below
+  series KXINXAB daily quadratic 1 S&P 500 close above/below
+  series KXINXMAXMM monthly quadratic 1 S&P 500 max monthly
+  series KXINXMAX custom quadratic 1 When will the S&P 500 hit an all time high?
+  series KXINXW weekly quadratic 1 S&P 500 range
+  series KXINXMINW one_off quadratic 1 SP500 weekly minimum knockout 
+  series INX daily quadratic 1 S&P 500 range
+  series KXSPXTRUMP one_off quadratic 1 SPX MOVE
+  series KXINXB custom quadratic 1 S&P 500 range
+  series KXOPENAISECTOR one_off quadratic 1 OPENAI Sector in S&P
+  series KXINXVSGOLD annual quadratic 1 Will the S&P 500 outperform gold this year?
+  series KXINXMINM monthly quadratic 1 S&P 500 Monthly Minimum
+  series KXNEXTCOMPANYSP500 custom quadratic 1 Next company in S&P 500
+  series KXINXU hourly quadratic 1 S&P 500 above/below
+  series KXINX daily quadratic 1 S&P 500 range
+  series KXSPXFOMC custom quadratic 1 S&P 500 move on [date]?
+  series KXJOINXAI custom quadratic 1 Join XAI
+  series KXINXWD weekly quadratic 1 S&P 500 weekly above/below
+  series KXINX15M fifteen_min quadratic 1 S&P 500 15-minute
+KXINX /markets 1470 markets 49 events None 2024-10-25 2026-11-27
+   sample {'ticker': 'KXINX-26OCT22H1600-B7712', 'event_ticker': 'KXINX-26OCT22H1600', 'strike_type': 'between', 'floor_strike': 7700, 'cap_strike': 7724.9999, 'open_time': '2026-10-22T02:30:00Z', 'close_time': '2026-10-22T20:00:00Z', 'result': 'no', 'expiration_value': '7663.43', 'yes_sub_title': '7,700 to 7,724.9999'}
+   candles series None 161 {'end_period_ts': 1792685280, 'open_interest_fp': '401.51', 'price': {'previous_dollars': '0.1000'}, 'volume_fp': '0.00', 'yes_ask': {'close_dollars': '0.1800', 'high_dollars': '0.1800', 'low_dollars': '0.1600', 'open_dollars': '0.1700'}, 'yes_bid': {'close_dollars': '0.1300', 'high_dollars': '0.1300', 'low_dollars': '0.1100', 'open_dollars': '0.1200'}}
+   candles historical HTTP 404 0 None
+KXINX /historical/markets 22568 markets 1127 events None 2022-04-28 2026-09-29
+   sample {'ticker': 'KXINX-25APR01H1600-B5837', 'event_ticker': 'KXINX-25APR01H1600', 'strike_type': 'between', 'floor_strike': 5825, 'cap_strike': 5849.9999, 'open_time': '2025-04-01T02:30:00Z', 'close_time': '2025-04-01T20:00:00Z', 'result': 'no', 'expiration_value': '5633.07', 'yes_sub_title': '5,825 to 5,849.9999'}
+   candles series HTTP 404 0 None
+   candles historical None 6 {'end_period_ts': 1743521400, 'open_interest': '0.00', 'price': {'close': None, 'high': None, 'low': None, 'mean': None, 'open': None, 'previous': None}, 'volume': '0.00', 'yes_ask': {'close': '0.0200', 'high': '0.0600', 'low': '0.0200', 'open': '0.0200'}, 'yes_bid': {'close': '0.0000', 'high': '0.0000', 'low': '0.0000', 'open': '0.0000'}}
+KXINXU /markets 24210 markets 332 events None 2026-09-22 2026-11-27
+   sample {'ticker': 'KXINXU-26OCT30H1000-T7814.9999', 'event_ticker': 'KXINXU-26OCT30H1000', 'strike_type': 'greater_or_equal', 'floor_strike': 7815, 'cap_strike': None, 'open_time': '2026-10-29T20:00:00Z', 'close_time': '2026-10-30T14:00:00Z', 'result': 'no', 'expiration_value': '7635.7700', 'yes_sub_title': '7,815 or above'}
+   candles series None 17 {'end_period_ts': 1793367120, 'open_interest_fp': '0.00', 'price': {}, 'volume_fp': '0.00', 'yes_ask': {'close_dollars': '0.0300', 'high_dollars': '0.0300', 'low_dollars': '0.0100', 'open_dollars': '0.0100'}, 'yes_bid': {'close_dollars': '0.0000', 'high_dollars': '0.0000', 'low_dollars': '0.0000', 'open_dollars': '0.0000'}}
+   candles historical HTTP 404 0 None
+  /historical/markets: page cap 60 with 60000 rows
+KXINXU /historical/markets 60000 markets 524 events page cap 2026-06-12 2026-09-29
+   sample {'ticker': 'KXINXU-26JUL01H1200-T7874.9999', 'event_ticker': 'KXINXU-26JUL01H1200', 'strike_type': 'greater_or_equal', 'floor_strike': 7875, 'cap_strike': None, 'open_time': '2026-07-01T13:00:00Z', 'close_time': '2026-07-01T16:00:00Z', 'result': 'no', 'expiration_value': '7515.4100', 'yes_sub_title': '7,875 or above'}
+   candles series HTTP 404 0 None
+   candles historical None 8 {'end_period_ts': 1782918120, 'open_interest': '0.00', 'price': {'close': None, 'high': None, 'low': None, 'mean': None, 'open': None, 'previous': None}, 'volume': '0.00', 'yes_ask': {'close': '0.0100', 'high': '0.0200', 'low': '0.0100', 'open': '0.0200'}, 'yes_bid': {'close': '0.0000', 'high': '0.0000', 'low': '0.0000', 'open': '0.0000'}}
+KXBTCD 10 days back /markets None 0
+KXBTCD 10 days back /historical/markets None 50
+   candles series None 11 {'end_period_ts': 1790722800, 'open_interest_fp': '0.00', 'price': {}, 'volume_fp': '0.00', 'yes_ask': {'close_dollars': '0.0100', 'high_dollars': '0.0100', 'low_dollars': '0.0100', 'open_dollars': '0.0100'}, 'yes_bid': {'close_dollars': '0.0000', 'high_dollars': '0.0000', 'low_dollars': '0.0000', 'open_dollars': '0.0000'}}
+   candles historical None 11 {'end_period_ts': 1790722800, 'open_interest': '0.00', 'price': {'close': None, 'high': None, 'low': None, 'mean': None, 'open': None, 'previous': None}, 'volume': '0.00', 'yes_ask': {'close': '0.0100', 'high': '0.0100', 'low': '0.0100', 'open': '0.0100'}, 'yes_bid': {'close': '0.0000', 'high': '0.0000', 'low': '0.0000', 'open': '0.0000'}}
+KXBTCD 45 days back /markets None 0
+KXBTCD 45 days back /historical/markets None 50
+   candles series None 11 {'end_period_ts': 1790722800, 'open_interest_fp': '0.00', 'price': {}, 'volume_fp': '0.00', 'yes_ask': {'close_dollars': '0.0100', 'high_dollars': '0.0100', 'low_dollars': '0.0100', 'open_dollars': '0.0100'}, 'yes_bid': {'close_dollars': '0.0000', 'high_dollars': '0.0000', 'low_dollars': '0.0000', 'open_dollars': '0.0000'}}
+   candles historical None 11 {'end_period_ts': 1790722800, 'open_interest': '0.00', 'price': {'close': None, 'high': None, 'low': None, 'mean': None, 'open': None, 'previous': None}, 'volume': '0.00', 'yes_ask': {'close': '0.0100', 'high': '0.0100', 'low': '0.0100', 'open': '0.0100'}, 'yes_bid': {'close': '0.0000', 'high': '0.0000', 'low': '0.0000', 'open': '0.0000'}}
+KXBTCD 90 days back /markets None 0
+KXBTCD 90 days back /historical/markets None 50
+   candles series None 11 {'end_period_ts': 1790722800, 'open_interest_fp': '0.00', 'price': {}, 'volume_fp': '0.00', 'yes_ask': {'close_dollars': '0.0100', 'high_dollars': '0.0100', 'low_dollars': '0.0100', 'open_dollars': '0.0100'}, 'yes_bid': {'close_dollars': '0.0000', 'high_dollars': '0.0000', 'low_dollars': '0.0000', 'open_dollars': '0.0000'}}
+   candles historical None 11 {'end_period_ts': 1790722800, 'open_interest': '0.00', 'price': {'close': None, 'high': None, 'low': None, 'mean': None, 'open': None, 'previous': None}, 'volume': '0.00', 'yes_ask': {'close': '0.0100', 'high': '0.0100', 'low': '0.0100', 'open': '0.0100'}, 'yes_bid': {'close': '0.0000', 'high': '0.0000', 'low': '0.0000', 'open': '0.0000'}}
+coinbase 30 days back None 300 [1793371260, 76904.29, 77012.03, 77002.89, 76930.44, 8.64863874]
+coinbase 200 days back None 300 [1778683260, 79716.56, 79761.57, 79741.31, 79729.47, 12.43912924]
+coinbase 400 days back None 300 [1761403260, 111621.18, 111671.02, 111621.18, 111664.51, 0.24382328]
+yahoo ^GSPC 60m 730d None 5096 2024-01-02 14:30 2026-11-27 18:00 America/New_York
+yahoo ^GSPC 5m 60d None 4645 2026-09-03 13:30 2026-11-27 18:00 America/New_York
+yahoo ^GSPC 1m 7d None 2551 2026-11-18 14:30 2026-11-27 18:00 America/New_York
+yahoo SPY 60m 730d None 5096 2024-01-02 14:30 2026-11-27 18:00 America/New_York
+yahoo SPY 5m 60d None 4645 2026-09-03 13:30 2026-11-27 18:00 America/New_York
+yahoo SPY 1m 7d None 2551 2026-11-18 14:30 2026-11-27 18:00 America/New_York
+yahoo ES=F 60m 730d None 17384 2024-07-09 04:00 2026-11-27 18:14 America/New_York
+yahoo ES=F 5m 60d None 16541 2026-09-20 22:10 2026-11-27 18:00 America/New_York
+yahoo ES=F 1m 7d None 7397 2026-11-20 05:09 2026-11-27 18:00 America/New_York

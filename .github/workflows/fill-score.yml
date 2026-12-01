@@ -1,0 +1,71 @@
+name: Fill-test scorer
+
+# Scores research/fills/score_fills.py against every fill-books-* artifact the recorder has kept so
+# far, joined to the public trade tape. Read-only and unauthenticated toward the exchange; the
+# GitHub token is used only to download this repository's own artifacts. Dispatch-only. The tape
+# database is cached, so a re-dispatch resumes the read instead of starting over.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: output tag
+        default: "1"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: fill-score
+  cancel-in-progress: false
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tests first
+        run: python3 -I -m unittest discover -s research/fills -p 'test_*.py'
+
+      - name: Download every snapshot artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p snaps
+          gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" \
+            --jq '.artifacts[] | select(.name|startswith("fill-books-")) | select(.expired|not) | "\(.id) \(.name)"' > list.txt
+          echo "artifacts: $(wc -l < list.txt)"
+          while read -r id name; do
+            gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > "a.zip" && \
+              unzip -q -o a.zip -d "snaps/$name" || echo "failed $name"
+          done < list.txt
+          find snaps -name 'snap-*.csv.gz' | wc -l
+
+      - uses: actions/cache/restore@v4
+        with:
+          path: fill_score.db
+          key: fill-score-${{ github.run_id }}
+          restore-keys: fill-score-
+
+      - name: Read the tape and score
+        run: |
+          mkdir -p research/fills/out
+          timeout 4800 python3 -I research/fills/score_fills.py --snaps snaps --db fill_score.db --budget-min 70 \
+            | tee research/fills/out/fill-score-${{ inputs.tag }}.txt
+
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: fill_score.db
+          key: fill-score-${{ github.run_id }}
+
+      - name: Commit the score
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/fills/out/ || true
+          git commit -m "fills: score ${{ inputs.tag }}" || exit 0
+          git pull --rebase -q && git push

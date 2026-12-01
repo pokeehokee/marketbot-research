@@ -1,0 +1,198 @@
+tape: 10794 markets, 0 already read, 10794 to read
+  KXATPCHALLENGERMATCH: fee_type quadratic
+  KXBOXING: fee_type quadratic
+  KXDPWORLDTOUR: fee_type quadratic
+  KXF1RACE: fee_type quadratic_with_maker_fees
+  KXITFMATCH: fee_type quadratic
+  KXITFWMATCH: fee_type quadratic
+  KXLALIGAGAME: fee_type quadratic_with_maker_fees
+  KXNBA3D: fee_type quadratic
+  KXNBAGAME: fee_type quadratic_with_maker_fees
+  KXNCAAFGAME: fee_type quadratic_with_maker_fees
+  KXNCAAMBGAME: fee_type quadratic_with_maker_fees
+  KXNCAAWBGAME: fee_type quadratic
+  KXNFLFIRSTTD: fee_type quadratic_with_maker_fees
+  KXNFLGAME: fee_type quadratic_with_maker_fees
+  KXNFLOT: fee_type quadratic
+  KXNFLSPREAD: fee_type quadratic_with_maker_fees
+  KXNFLTD: fee_type quadratic
+  KXNFLTDPROT: fee_type quadratic
+  KXNFLTOTAL: fee_type quadratic_with_maker_fees
+  KXNHLFIRSTGOAL: fee_type quadratic
+  KXNHLGAME: fee_type quadratic_with_maker_fees
+  KXNHLGOAL: fee_type quadratic
+  KXODIMATCH: fee_type quadratic
+  KXTEMPCHIHS: fee_type quadratic
+  KXTEMPLAXHS: fee_type quadratic
+  KXTEMPMIAH: fee_type quadratic
+  KXTEMPNYCHS: fee_type quadratic
+  KXTESTMATCH: fee_type quadratic
+  KXWTACHALLENGERMATCH: fee_type quadratic
+  read 64/10794, failed 0, 38s
+  read 128/10794, failed 0, 121s
+  read 192/10794, failed 0, 157s
+  read 256/10794, failed 0, 178s
+  read 320/10794, failed 0, 195s
+  read 384/10794, failed 0, 229s
+  read 448/10794, failed 0, 249s
+  read 512/10794, failed 0, 284s
+  read 576/10794, failed 0, 320s
+  read 640/10794, failed 0, 356s
+  read 704/10794, failed 0, 391s
+  read 768/10794, failed 0, 444s
+  read 832/10794, failed 0, 485s
+  read 896/10794, failed 0, 505s
+  read 960/10794, failed 0, 527s
+  read 1024/10794, failed 0, 563s
+  read 1088/10794, failed 0, 600s
+  read 1152/10794, failed 0, 622s
+  read 1216/10794, failed 0, 672s
+  read 1280/10794, failed 0, 711s
+  read 1344/10794, failed 0, 751s
+  read 1408/10794, failed 0, 788s
+  read 1472/10794, failed 0, 869s
+  read 1536/10794, failed 0, 907s
+  read 1600/10794, failed 0, 942s
+  read 1664/10794, failed 0, 961s
+  read 1728/10794, failed 0, 997s
+  read 1792/10794, failed 0, 1020s
+  read 1856/10794, failed 0, 1056s
+  read 1920/10794, failed 0, 1091s
+  read 1984/10794, failed 0, 1111s
+  read 2048/10794, failed 0, 1132s
+  read 2112/10794, failed 0, 1168s
+  read 2176/10794, failed 0, 1204s
+  read 2240/10794, failed 0, 1224s
+  read 2304/10794, failed 0, 1260s
+  read 2368/10794, failed 0, 1279s
+  read 2432/10794, failed 0, 1301s
+  read 2496/10794, failed 0, 1336s
+  read 2560/10794, failed 0, 1371s
+  read 2624/10794, failed 0, 1406s
+  read 2688/10794, failed 0, 1441s
+  read 2752/10794, failed 0, 1477s
+  read 2816/10794, failed 0, 1498s
+  read 2880/10794, failed 0, 1534s
+  read 2944/10794, failed 0, 1556s
+  read 3008/10794, failed 0, 1592s
+  read 3072/10794, failed 0, 1628s
+  read 3136/10794, failed 0, 1664s
+  read 3200/10794, failed 0, 1700s
+  read 3264/10794, failed 0, 1735s
+  read 3328/10794, failed 0, 1757s
+  read 3392/10794, failed 0, 1798s
+  read 3456/10794, failed 0, 1834s
+  read 3520/10794, failed 0, 1872s
+  read 3584/10794, failed 0, 1908s
+  read 3648/10794, failed 0, 1932s
+  read 3712/10794, failed 0, 1968s
+  read 3776/10794, failed 0, 2005s
+  read 3840/10794, failed 0, 2042s
+  read 3904/10794, failed 0, 2065s
+  read 3968/10794, failed 0, 2088s
+  read 4032/10794, failed 0, 2109s
+  read 4096/10794, failed 0, 2144s
+  read 4160/10794, failed 0, 2173s
+  read 4224/10794, failed 0, 2238s
+  read 4288/10794, failed 0, 2274s
+  read 4352/10794, failed 0, 2298s
+  read 4416/10794, failed 0, 2339s
+  read 4480/10794, failed 0, 2375s
+  read 4544/10794, failed 0, 2410s
+  read 4608/10794, failed 0, 2445s
+  read 4672/10794, failed 0, 2481s
+  read 4736/10794, failed 0, 2517s
+  read 4800/10794, failed 0, 2554s
+  read 4864/10794, failed 0, 2583s
+  read 4928/10794, failed 0, 2618s
+  read 4992/10794, failed 0, 2658s
+  read 5056/10794, failed 0, 2693s
+  read 5120/10794, failed 0, 2713s
+  read 5184/10794, failed 0, 2748s
+  read 5248/10794, failed 0, 2769s
+  read 5312/10794, failed 0, 2793s
+  read 5376/10794, failed 0, 2817s
+  read 5440/10794, failed 0, 2853s
+  read 5504/10794, failed 0, 2878s
+  read 5568/10794, failed 0, 2913s
+  read 5632/10794, failed 0, 2949s
+  read 5696/10794, failed 0, 2984s
+  read 5760/10794, failed 0, 3021s
+  read 5824/10794, failed 0, 3045s
+  read 5888/10794, failed 0, 3081s
+  read 5952/10794, failed 0, 3116s
+  read 6016/10794, failed 0, 3155s
+  read 6080/10794, failed 0, 3191s
+  read 6144/10794, failed 0, 3226s
+  read 6208/10794, failed 0, 3265s
+  read 6272/10794, failed 0, 3286s
+  read 6336/10794, failed 0, 3325s
+  read 6400/10794, failed 0, 3363s
+  read 6464/10794, failed 0, 3387s
+  read 6528/10794, failed 0, 3409s
+  read 6592/10794, failed 0, 3444s
+  read 6656/10794, failed 0, 3494s
+  read 6720/10794, failed 0, 3516s
+  read 6784/10794, failed 0, 3552s
+  read 6848/10794, failed 0, 3587s
+  read 6912/10794, failed 0, 3614s
+  read 6976/10794, failed 0, 3700s
+  read 7040/10794, failed 0, 3721s
+  read 7104/10794, failed 0, 3755s
+  read 7168/10794, failed 0, 3791s
+  read 7232/10794, failed 0, 3827s
+  read 7296/10794, failed 0, 3866s
+  read 7360/10794, failed 0, 3901s
+  read 7424/10794, failed 0, 3936s
+  read 7488/10794, failed 0, 3969s
+  read 7552/10794, failed 0, 4007s
+  read 7616/10794, failed 0, 4045s
+  read 7680/10794, failed 0, 4067s
+  read 7744/10794, failed 0, 4090s
+  read 7808/10794, failed 0, 4110s
+  read 7872/10794, failed 0, 4144s
+  read 7936/10794, failed 0, 4182s
+  read 8000/10794, failed 0, 4223s
+tape: budget spent, 2794 markets left for the next run
+snapshots: 265 artifacts, 199764 rows, 10794 markets, 2026-11-27 to 2026-12-01 (3.69 days)
+tape: 8000 markets read, 7900 settled
+
+sports 3-24h 3-10c
+   markets joined 2804, filled 1254 (45%), unresolved skipped 1055
+   OUR FILLS: 6252 ct, P&L $+37.72, +0.60c/ct [-0.35, +2.28], lost 346 ct on 70 markets vs 386.4 implied, ratio 0.90
+   per day: $+10.21 at lot 5, 1693 ct/day, avg capital locked $415.64
+   TAPE (all makers, same markets): 31716118 ct, +1.37c/ct [-0.50, +3.40]
+
+  3-12h 3-5c
+   markets joined 1832, filled 667 (36%), unresolved skipped 407
+   OUR FILLS: 3317 ct, P&L $+12.24, +0.37c/ct [-0.86, +2.85], lost 121 ct on 25 markets vs 134.5 implied, ratio 0.90
+   per day: $+3.31 at lot 5, 898 ct/day, avg capital locked $121.78
+   TAPE (all makers, same markets): 13544103 ct, -1.22c/ct [-8.48, +3.02]
+
+  3-12h 6-10c
+   markets joined 1513, filled 693 (46%), unresolved skipped 369
+   OUR FILLS: 3455 ct, P&L $+34.07, +0.99c/ct [+0.03, +3.15], lost 235 ct on 47 markets vs 270.3 implied, ratio 0.87
+   per day: $+9.22 at lot 5, 935 ct/day, avg capital locked $140.60
+   TAPE (all makers, same markets): 14145775 ct, +3.69c/ct [+0.64, +5.93]
+
+  12-24h 3-10c
+   markets joined 1818, filled 245 (13%), unresolved skipped 828
+   OUR FILLS: 1210 ct, P&L $+21.96, +1.81c/ct [+0.24, +4.51], lost 55 ct on 11 markets vs 77.8 implied, ratio 0.71
+   per day: $+5.95 at lot 5, 328 ct/day, avg capital locked $210.92
+   TAPE (all makers, same markets): 1894196 ct, -1.28c/ct [-3.53, +3.39]
+
+temp 11-20c
+   markets joined 208, filled 111 (53%), unresolved skipped 71
+   OUR FILLS: 553 ct, P&L $-24.78, -4.48c/ct [-5.92, +7.33], lost 110 ct on 22 markets vs 85.2 implied, ratio 1.29
+   per day: $-6.71 at lot 5, 150 ct/day, avg capital locked $2.63
+   TAPE (all makers, same markets): 76348 ct, -1.28c/ct [-4.45, +5.71]
+
+  lead <6h
+   markets joined 208, filled 111 (53%), unresolved skipped 71
+   OUR FILLS: 553 ct, P&L $-24.78, -4.48c/ct [-5.92, +7.33], lost 110 ct on 22 markets vs 85.2 implied, ratio 1.29
+   per day: $-6.71 at lot 5, 150 ct/day, avg capital locked $2.63
+   TAPE (all makers, same markets): 76348 ct, -1.28c/ct [-4.45, +5.71]
+
+  lead 6-26h
+   markets joined 0, filled 0 (0%), unresolved skipped 0
+

@@ -405,6 +405,17 @@ def score(by_ticker, db, n_files, log=print):
                 if span_days > 0:
                     log(f"   per day: ${pnl / span_days:+.2f} at lot {LOT}, "
                         f"{n_ct / span_days:.0f} ct/day, avg capital locked ${capital / (span_days * 24):.2f}")
+            if fills:
+                ds = sorted({f[0] for f in fills})
+                cut = ds[len(ds) // 2] if len(ds) > 1 else None
+                if cut:
+                    h1 = [f for f in fills if f[0] < cut]
+                    h2 = [f for f in fills if f[0] >= cut]
+                    def ev_of(xs):
+                        n = sum(x[2] for x in xs)
+                        return (sum(x[1] for x in xs) / n * 100) if n else float("nan")
+                    log(f"   halves by close day (split {cut}): {ev_of(h1):+.2f}c on {sum(x[5] for x in h1)} "
+                        f"lost markets, then {ev_of(h2):+.2f}c on {sum(x[5] for x in h2)}; days {len(ds)}")
             if t_ct:
                 ci = f"[{tlo * 100:+.2f}, {thi * 100:+.2f}]" if tlo is not None else "[n/a]"
                 log(f"   TAPE (all makers, same markets): {t_ct:.0f} ct, {tev * 100:+.2f}c/ct {ci}")

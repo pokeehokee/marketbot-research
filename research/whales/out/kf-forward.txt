@@ -1,7 +1,7 @@
-FORWARD TEST from 2026-11-28: 3999 whale events; verdict at >= 20 days and >= 300 entries per cell, interval 97.5%, both halves positive
-  taker (variant 1)              n  1888 d   5  EV  +0.37c [ -0.90,  +1.29]  win  42.8% at avg 41.4c  x 16.47  per $1  +0.88c  97.5% interval [-0.99, +1.43]  halves +0.08c / +0.63c
-                                 verdict: not yet (5 days, 1888 entries)
-  maker, fee 0.0175 (variant 2)  n  1501 d   5  EV  +0.83c [ -0.36,  +1.62]  win  42.8% at avg 41.6c  x 6.41  per $1  +1.98c  97.5% interval [-0.65, +1.68]  halves +0.71c / +0.93c
-                                 verdict: not yet (5 days, 1501 entries)
-  maker fill rate 1501 of 1888
-  daily (taker): 11-28 -360c 11-29 +429c 11-30 +949c 12-01 -19c 12-02 -291c
+FORWARD TEST from 2026-11-28: 5628 whale events; verdict at >= 20 days and >= 300 entries per cell, interval 97.5%, both halves positive
+  taker (variant 1)              n  2613 d   6  EV  +1.66c [ -0.21,  +4.10]  win  44.8% at avg 42.0c  x 15.94  per $1  +3.84c  97.5% interval [-0.38, +4.24]  halves +0.69c / +2.73c
+                                 verdict: not yet (6 days, 2613 entries)
+  maker, fee 0.0175 (variant 2)  n  2097 d   6  EV  +2.51c [ +0.32,  +5.57]  win  45.0% at avg 42.2c  x 6.30  per $1  +5.91c  97.5% interval [+0.23, +5.67]  halves +1.15c / +3.95c
+                                 verdict: not yet (6 days, 2097 entries)
+  maker fill rate 2097 of 2613
+  daily (taker): 11-28 -360c 11-29 +429c 11-30 +885c 12-01 +66c 12-02 -138c 12-03 +3448c

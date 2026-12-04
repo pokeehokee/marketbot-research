@@ -1,0 +1,6 @@
+rows 1185278 pools 11300 token reads 549 days ['2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04']
+pools ever in the prompt's universe: 2116
+
+LP lock required: signals 0, simulated 0
+
+LP lock unknown allowed: signals 0, simulated 0

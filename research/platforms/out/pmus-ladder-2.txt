@@ -1,0 +1,44 @@
+hourly BTC markets recorded 22451, with a ladder entry 10906
+settlement sample cpc-btc-above-hr-2026-12-02-1400z-60700 {"slug": "cpc-btc-above-hr-2026-12-02-1400z-60700", "settlement": 0}
+settlement sample cpc-btc-above-hr-2026-11-28-0500z-55600 {"slug": "cpc-btc-above-hr-2026-11-28-0500z-55600", "settlement": 1}
+settlement sample cpc-btc-above-hr-2026-12-03-0800z-56700 {"slug": "cpc-btc-above-hr-2026-12-03-0800z-56700", "settlement": 0}
+  settlements read 200
+  settlements read 400
+  settlements read 600
+  settlements read 800
+  settlements read 1000
+  settlements read 1200
+  settlements read 1400
+  settlements read 1600
+  settlements read 1800
+  settlements read 2000
+  settlements read 2200
+  settlements read 2400
+  settlements read 2600
+  settlements read 2800
+  settlements read 3000
+  settlements read 3200
+  settlements read 3400
+  settlements read 3600
+  settlements read 3800
+  settlements read 4000
+  settlements read 4200
+  settlements read 4400
+  settlements read 4600
+  settlements read 4800
+  settlements read 5000
+  settlements read 5200
+  settlements read 5400
+  settlements read 5600
+  settlements read 5800
+  settlements read 6000
+  time budget reached after 6120 reads; re-run to read the rest
+settlement readable for 0, unreadable 10906
+ladder config (skip 3/10/21/23 ET), maker fee 0: no entries
+all hours: no entries
+  side yes: no entries
+  side no: no entries
+
+touch diagnostic: 0 of 0 entries seen touched (0%)
+  touched (fills, queue ignored): no entries
+  not seen touched: no entries

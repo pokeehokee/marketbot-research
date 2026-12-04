@@ -80,8 +80,16 @@ def touched(e, later):
 
 
 def winner(js):
-    """'yes' if the long side settled at 1, 'no' at 0, None if not readable. Looks for the first
-    numeric settlement price anywhere in the payload (shape printed on the first reads)."""
+    """'yes' if the long side settled at 1, 'no' at 0, None if not readable. The gateway answers
+    {"slug": ..., "settlement": 0|1} (read 2026-12-04); a nested price shape is also accepted."""
+    if isinstance(js, dict) and isinstance(js.get("settlement"), (int, float, str)) \
+            and not isinstance(js.get("settlement"), bool):
+        try:
+            v = float(js["settlement"])
+        except ValueError:
+            v = None
+        if v is not None:
+            return "yes" if v >= 0.99 else "no" if v <= 0.01 else None
     found = []
 
     def walk(o, path=""):
@@ -178,6 +186,23 @@ def main():
                          p=e["p"], side=e["side"], won=(w == e["side"]), et_hour=et, rec=True,
                          touch=touched(e, e["later"])))
     print(f"settlement readable for {len(rows)}, unreadable {unread}")
+    # Control: the settlement must agree with the market's own last quote before close. A side
+    # convention flipped (1 meaning NO) would show up here as near-total disagreement.
+    agree = n = 0
+    for slug, e in ent.items():
+        w = winner(cache.get(slug))
+        last = [x for x in snaps[slug] if x["bid"] is not None and x["ask"] is not None
+                and e["exp"] - x["t"] <= 900]
+        if w is None or not last:
+            continue
+        mid = (last[-1]["bid"] + last[-1]["ask"]) / 2
+        if mid >= 0.85 or mid <= 0.15:
+            n += 1
+            agree += (mid >= 0.85) == (w == "yes")
+    print(f"control: settlement agrees with the last quote inside 15 min in {agree} of {n}")
+    if n and agree / n < 0.95:
+        print("REFUSING to score: the settlement convention does not match the books")
+        return
     live = [r for r in rows if r["et_hour"] not in G.SKIP_ET]
     G.report("ladder config (skip 3/10/21/23 ET), maker fee 0", live)
     G.report("all hours", rows)

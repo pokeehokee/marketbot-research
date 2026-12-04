@@ -14,6 +14,11 @@ class Winner(unittest.TestCase):
         self.assertEqual(M.winner({"settlement": {"settlementPx": {"value": "1.0000"}}}), "yes")
         self.assertEqual(M.winner({"settlePrice": 0}), "no")
 
+    def test_reads_the_gateway_shape(self):
+        self.assertEqual(M.winner({"slug": "x", "settlement": 1}), "yes")
+        self.assertEqual(M.winner({"slug": "x", "settlement": 0}), "no")
+        self.assertIsNone(M.winner({"slug": "x", "settlement": 0.5}))
+
     def test_unreadable_is_none_not_a_loss(self):
         self.assertIsNone(M.winner({}))
         self.assertIsNone(M.winner({"error": "HTTP 404"}))

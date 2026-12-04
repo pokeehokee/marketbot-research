@@ -17,7 +17,7 @@ touches, and queue position is ignored, so it OVER-counts fills.
 Run (CI only, the gateway is not reachable from a sandbox):
   python3 -I pmus_ladder.py --dir DIR_WITH_pm_us_books --cache settle.json
 """
-import argparse, csv, glob, gzip, json, os, re, sys
+import argparse, csv, glob, gzip, json, os, random, re, sys, time
 from collections import defaultdict
 from datetime import datetime, timezone
 
@@ -111,6 +111,8 @@ def main():
     ap.add_argument("--dir", required=True)
     ap.add_argument("--cache", default="pmus_settle.json")
     ap.add_argument("--no-fetch", action="store_true")
+    ap.add_argument("--budget-s", type=float, default=2700,
+                    help="stop reading settlements after this long; the cache resumes next run")
     a = ap.parse_args()
     snaps = defaultdict(list)
     for p in sorted(glob.glob(os.path.join(a.dir, "pm_us_books-*.csv.gz"))):
@@ -136,21 +138,27 @@ def main():
             if d:
                 ent[slug] = dict(t=s["t"], exp=c, side=d[0], p=d[1], later=v[i + 1:])
                 break
-    print(f"hourly BTC markets recorded {len(snaps)}, with a ladder entry {len(ent)}")
+    print(f"hourly BTC markets recorded {len(snaps)}, with a ladder entry {len(ent)}", flush=True)
     cache = json.load(open(a.cache)) if os.path.exists(a.cache) else {}
     if not a.no_fetch:
         import probe as P
         shown = 0
         fetched = 0
-        for slug in sorted(ent):
+        t_start = time.time()
+        order = sorted(ent)
+        random.Random(7).shuffle(order)   # a partial read is a random sample, not the first days
+        for slug in order:
             if slug in cache and cache[slug] is not None:
                 continue
+            if time.time() - t_start > a.budget_s:
+                print(f"  time budget reached after {fetched} reads; re-run to read the rest", flush=True)
+                break
             try:
                 js = P.get(f"{GATE}/{slug}/settlement")
             except RuntimeError as e:
                 js = {"error": str(e)[:120]}
             if shown < 3:
-                print("settlement sample", slug, json.dumps(js)[:600])
+                print("settlement sample", slug, json.dumps(js)[:600], flush=True)
                 shown += 1
             cache[slug] = js
             fetched += 1

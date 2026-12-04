@@ -42,7 +42,7 @@ jobs:
       - name: Score
         run: |
           mkdir -p research/platforms/out
-          timeout 4800 python3 -I research/platforms/pmus_ladder.py --dir books --cache pmus_settle.json \
+          timeout 3300 python3 -u -I research/platforms/pmus_ladder.py --dir books --cache pmus_settle.json \
             | tee research/platforms/out/pmus-ladder-${{ inputs.tag }}.txt
       - uses: actions/cache/save@v4
         if: always()
@@ -56,4 +56,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add research/platforms/out/ || true
           git commit -m "platforms: PM US ladder score ${{ inputs.tag }}" || exit 0
-          git pull --rebase -q && git push
+          for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done
+          exit 1

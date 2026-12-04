@@ -1,0 +1,52 @@
+rows 1193878 pools 11381 token reads 549 days ['2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04']
+pools ever in the prompt's universe: 2129
+their tokens with any holder/authority read: 253 of 2125
+  universe snapshots missing vol_h1: 0
+  universe snapshots missing buys_m5: 0
+  universe snapshots missing sells_m5: 0
+  universe snapshots missing chg_h1: 0
+  universe snapshots missing locked: 104944
+
+LP lock required funnel (distinct pools reaching each stage on any snapshot): universe 2129, night 741, fields 741, trigger 60, not_pumped 51, lock 0, token_read 0, holders_top10 0, authorities 0, holders_growing 0
+
+LP lock required: signals 0, simulated 0, refused {}
+
+LP lock unknown allowed funnel (distinct pools reaching each stage on any snapshot): universe 2129, night 741, fields 741, trigger 60, not_pumped 51, lock 50, token_read 0, holders_top10 0, authorities 0, holders_growing 0
+
+LP lock unknown allowed: signals 0, simulated 0, refused {}
+
+TRIGGER ONLY (holder, top-10, authority rules NOT applied: no reads) funnel (distinct pools reaching each stage on any snapshot): universe 2129, night 741, fields 741, trigger 60, not_pumped 51, lock 50, token_read 0, holders_top10 0, authorities 0, holders_growing 0
+
+TRIGGER ONLY (holder, top-10, authority rules NOT applied: no reads): signals 50, simulated 44, refused {'no candle after the signal': 4, 'first candle too late': 2}
+  $20 all days: n=44 days=8 win 77%  multiple 1.190 (median 1.210)  profit per $1 +0.190 [+0.001, +0.352]  rugged 7%  median hold 26 min
+  $20 train (first 60% of days): n=29 days=4 win 72%  multiple 1.205 (median 1.213)  profit per $1 +0.205 [-0.100, +0.462]  rugged 7%  median hold 26 min
+  $20 holdout (the rest): n=15 days=4 win 87%  multiple 1.162 (median 1.089)  profit per $1 +0.162 [+0.052, +0.315]  rugged 7%  median hold 26 min
+  $5 all days: n=44 days=8 win 70%  multiple 1.153 (median 1.173)  profit per $1 +0.153 [-0.037, +0.314]  rugged 7%  median hold 26 min
+  $5 train (first 60% of days): n=29 days=4 win 69%  multiple 1.168 (median 1.175)  profit per $1 +0.168 [-0.137, +0.424]  rugged 7%  median hold 26 min
+  $5 holdout (the rest): n=15 days=4 win 73%  multiple 1.124 (median 1.051)  profit per $1 +0.124 [+0.015, +0.277]  rugged 7%  median hold 26 min
+    2026-11-27: n=2 per $1 -0.655
+    2026-11-28: n=12 per $1 +0.341
+    2026-11-29: n=10 per $1 +0.011
+    2026-11-30: n=5 per $1 +0.611
+    2026-12-01: n=5 per $1 +0.040
+    2026-12-02: n=1 per $1 +0.240
+    2026-12-03: n=4 per $1 +0.085
+    2026-12-04: n=5 per $1 +0.330
+
+CONTROL: night-window universe pools, no trigger (random 120, seed 7) funnel (distinct pools reaching each stage on any snapshot): universe 2129, night 741, fields 741, trigger 741, not_pumped 680, lock 679, token_read 0, holders_top10 0, authorities 0, holders_growing 0
+  REFUSED 8SMqt1eJc8z9efT6nXxQ4iHctbHdP45LsFeNRmFfvjxE x=38.7: above 20.0x, a $20 stake cannot take that out of a $82,409 pool in 25 minutes
+
+CONTROL: night-window universe pools, no trigger (random 120, seed 7): signals 120, simulated 109, refused {'no candle after the signal': 9, 'exit above the sanity ceiling': 1, 'first candle too late': 1}
+  $20 all days: n=109 days=7 win 66%  multiple 1.029 (median 1.056)  profit per $1 +0.029 [-0.050, +0.098]  rugged 6%  median hold 26 min
+  $20 train (first 60% of days): n=61 days=4 win 57%  multiple 1.008 (median 1.050)  profit per $1 +0.008 [-0.079, +0.077]  rugged 7%  median hold 25 min
+  $20 holdout (the rest): n=48 days=3 win 77%  multiple 1.056 (median 1.059)  profit per $1 +0.056 [-0.095, +0.192]  rugged 4%  median hold 26 min
+  $5 all days: n=109 days=7 win 58%  multiple 0.992 (median 1.019)  profit per $1 -0.008 [-0.088, +0.060]  rugged 6%  median hold 26 min
+  $5 train (first 60% of days): n=61 days=4 win 52%  multiple 0.971 (median 1.013)  profit per $1 -0.029 [-0.117, +0.040]  rugged 7%  median hold 25 min
+  $5 holdout (the rest): n=48 days=3 win 65%  multiple 1.018 (median 1.022)  profit per $1 +0.018 [-0.132, +0.155]  rugged 4%  median hold 26 min
+    2026-11-28: n=22 per $1 +0.100
+    2026-11-29: n=12 per $1 -0.109
+    2026-11-30: n=13 per $1 +0.003
+    2026-12-01: n=14 per $1 -0.030
+    2026-12-02: n=17 per $1 +0.192
+    2026-12-03: n=17 per $1 +0.043
+    2026-12-04: n=14 per $1 -0.095

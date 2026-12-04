@@ -1,0 +1,37 @@
+hourly BTC markets recorded 22451, with a ladder entry 10906
+settlement sample cpc-btc-above-hr-2026-11-28-1500z-62500 {"slug": "cpc-btc-above-hr-2026-11-28-1500z-62500", "settlement": 0}
+settlement sample cpc-btc-above-hr-2026-12-01-1000z-61900 {"slug": "cpc-btc-above-hr-2026-12-01-1000z-61900", "settlement": 0}
+settlement sample cpc-btc-above-hr-2026-11-29-1100z-63100 {"slug": "cpc-btc-above-hr-2026-11-29-1100z-63100", "settlement": 0}
+  settlements read 200
+  settlements read 400
+  settlements read 600
+  settlements read 800
+  settlements read 1000
+  settlements read 1200
+  settlements read 1400
+  settlements read 1600
+  settlements read 1800
+  settlements read 2000
+  settlements read 2200
+  settlements read 2400
+  settlements read 2600
+  settlements read 2800
+  settlements read 3000
+  settlements read 3200
+  settlements read 3400
+  settlements read 3600
+  settlements read 3800
+  settlements read 4000
+  settlements read 4200
+  settlements read 4400
+  settlements read 4600
+settlement readable for 10906, unreadable 0
+control: settlement agrees with the last quote inside 15 min in 508 of 519
+ladder config (skip 3/10/21/23 ET), maker fee 0: n=9268 days=9 lost=58 implied=455.9 ratio=0.13 EV=+4.29c [+3.96, +4.56] halves +4.43c / +4.19c per day +44.21 $/contract-lot
+all hours: n=10906 days=9 lost=80 implied=540.8 ratio=0.15 EV=+4.23c [+3.91, +4.49] halves +4.15c / +4.28c per day +51.20 $/contract-lot
+  side yes: n=4595 days=9 lost=34 implied=219.9 ratio=0.15 EV=+4.05c [+3.16, +4.57] halves +4.44c / +3.74c per day +20.66 $/contract-lot
+  side no: n=4673 days=9 lost=24 implied=236.0 ratio=0.10 EV=+4.54c [+4.07, +4.97] halves +4.41c / +4.62c per day +23.55 $/contract-lot
+
+touch diagnostic: 471 of 9268 entries seen touched (5%)
+  touched (fills, queue ignored): n=471 days=9 lost=55 implied=30.5 ratio=1.80 EV=-5.20c [-13.64, +2.23] halves -2.21c / -7.61c per day -2.72 $/contract-lot
+  not seen touched: n=8797 days=9 lost=3 implied=425.4 ratio=0.01 EV=+4.80c [+4.61, +5.03] halves +4.80c / +4.80c per day +46.94 $/contract-lot

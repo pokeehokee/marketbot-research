@@ -146,6 +146,28 @@ def simulate(candles, t0, reserves=()):
     return {"x": value, "rug": False, "held": c[-1][0] - c[0][0]}
 
 
+MAX_X = 20.0          # exit value per $1: above this the candles, not the trade, are wrong
+MAX_ENTRY_GAP = 180   # first 1-minute bucket must start within 3 min of signal + latency
+PRICE_BAND = (0.5, 2.0)
+
+
+def entry_sane(candles, t0, ref_price):
+    """(ok, reason). GeckoTerminal omits minutes with no trades, so the first bucket after a
+    signal can be hours later; and a single bad print can make the entry price near zero.
+    Both turned a random control into +30,000% per $1 on the first run (2026-12-04)."""
+    c = [x for x in candles if x[0] >= t0 + LATENCY]
+    if not c:
+        return False, "no candle after the signal"
+    if c[0][0] - (t0 + LATENCY) > MAX_ENTRY_GAP:
+        return False, "first candle too late"
+    if not ref_price or ref_price <= 0:
+        return False, "no recorded price"
+    r = c[0][1] / ref_price
+    if not PRICE_BAND[0] <= r <= PRICE_BAND[1]:
+        return False, "entry candle far from the recorded price"
+    return True, ""
+
+
 def net(x, stake=STAKE):
     """Per $1 after AMM fees each way and priority fees on 2 entries + up to 3 exits."""
     return x * (1 - AMM) * (1 - AMM) - 5 * PRIO / stake
@@ -217,7 +239,7 @@ def main():
             sig = rnd.sample(sig, min(120, len(sig)))
         print(f"\n{label} funnel (distinct pools reaching each stage on any snapshot): "
               + ", ".join(f"{k} {len(fun[k])}" for k in STAGES))
-        out = []
+        out, refused = [], defaultdict(int)
         for p in sig:
             key = f"{p['addr']}:{p['ts']}"
             if key not in cache and cl:
@@ -225,10 +247,19 @@ def main():
             cs = cache.get(key)
             if not cs:
                 continue
+            ok, why = entry_sane([tuple(x) for x in cs], p["ts"], p.get("price"))
+            if not ok:
+                refused[why] += 1
+                continue
             s = simulate([tuple(x) for x in cs], p["ts"], sorted(res[p["addr"]]))
+            if s and s["x"] > MAX_X:
+                refused["exit above the sanity ceiling"] += 1
+                print(f"  REFUSED {p['addr']} x={s['x']:.1f}: above {MAX_X}x, a $20 stake cannot "
+                      f"take that out of a ${p.get('reserve') or 0:,.0f} pool in 25 minutes")
+                continue
             if s:
                 out.append((p, s))
-        print(f"\n{label}: signals {len(sig)}, simulated {len(out)}")
+        print(f"\n{label}: signals {len(sig)}, simulated {len(out)}, refused {dict(refused)}")
         if not out:
             continue
         days_all = sorted({time.strftime("%Y-%m-%d", time.gmtime(p["ts"])) for p, _ in out})
@@ -249,7 +280,7 @@ def main():
                     byday[time.strftime("%Y-%m-%d", time.gmtime(p["ts"]))].append(x - 1)
                 ev, lo, hi = boot_day(byday)
                 print(f"  ${stake:.0f} {part}: n={len(xs)} days={len(byday)} win {win:.0%}  "
-                      f"multiple {st.mean(xs):.3f}  profit per $1 {ev:+.3f} [{lo:+.3f}, {hi:+.3f}]  "
+                      f"multiple {st.mean(xs):.3f} (median {st.median(xs):.3f})  profit per $1 {ev:+.3f} [{lo:+.3f}, {hi:+.3f}]  "
                       f"rugged {rug:.0%}  median hold {st.median(s['held'] for _, s in sel) / 60:.0f} min")
         byday = defaultdict(list)
         for p, s in out:

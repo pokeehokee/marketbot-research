@@ -1,0 +1,59 @@
+name: PM US BTC ladder scorer
+
+# research/platforms/pmus_ladder.py on every pm_us_books asset in the data-* releases. Read-only:
+# GET /v1/markets/{slug}/settlement on Polymarket US's public gateway. Dispatch-only; the
+# settlement cache persists so a re-dispatch re-scores without re-reading.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: output tag
+        default: "1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pmus-ladder
+  cancel-in-progress: false
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests first
+        run: python3 -I -m unittest discover -s research/platforms -p 'test_*.py'
+      - name: Download the books
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p books
+          for t in data-202611 data-202612; do
+            gh release download "$t" -R "${{ github.repository }}" -p 'pm_us_books-*' -D books || true
+          done
+          ls books | wc -l
+      - uses: actions/cache/restore@v4
+        with:
+          path: pmus_settle.json
+          key: pmus-settle-${{ github.run_id }}
+          restore-keys: pmus-settle-
+      - name: Score
+        run: |
+          mkdir -p research/platforms/out
+          timeout 4800 python3 -I research/platforms/pmus_ladder.py --dir books --cache pmus_settle.json \
+            | tee research/platforms/out/pmus-ladder-${{ inputs.tag }}.txt
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: pmus_settle.json
+          key: pmus-settle-${{ github.run_id }}
+      - name: Commit the score
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/platforms/out/ || true
+          git commit -m "platforms: PM US ladder score ${{ inputs.tag }}" || exit 0
+          git pull --rebase -q && git push

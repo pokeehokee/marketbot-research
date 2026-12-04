@@ -141,6 +141,7 @@ def main():
     if not a.no_fetch:
         import probe as P
         shown = 0
+        fetched = 0
         for slug in sorted(ent):
             if slug in cache and cache[slug] is not None:
                 continue
@@ -152,6 +153,10 @@ def main():
                 print("settlement sample", slug, json.dumps(js)[:600])
                 shown += 1
             cache[slug] = js
+            fetched += 1
+            if fetched % 200 == 0:   # checkpoint, so a job timeout resumes instead of starting over
+                json.dump(cache, open(a.cache, "w"))
+                print(f"  settlements read {fetched}", flush=True)
         json.dump(cache, open(a.cache, "w"))
     rows = []
     unread = 0

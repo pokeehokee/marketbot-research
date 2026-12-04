@@ -1,0 +1,65 @@
+name: Meme-bot scorer
+
+# Scores research/meme/meme_score.py on every meme-* artifact the recorder has kept. Read-only:
+# GeckoTerminal public GET for 1-minute candles after each signal; the GitHub token only
+# downloads this repository's own artifacts. Dispatch-only. The candle cache persists, so a
+# re-dispatch resumes.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: output tag
+        default: "1"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: meme-score
+  cancel-in-progress: false
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests first
+        run: python3 -I -m unittest discover -s research/meme -p 'test_*.py'
+      - name: Download every recorder artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p rec
+          gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" \
+            --jq '.artifacts[] | select(.name|startswith("meme-")) | select(.expired|not) | "\(.id) \(.name)"' > list.txt
+          echo "artifacts: $(wc -l < list.txt)"
+          while read -r id name; do
+            gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > a.zip && \
+              unzip -q -o a.zip -d "rec/$name" || echo "failed $name"
+          done < list.txt
+          find rec -name 'pools.jsonl.gz' | wc -l
+      - uses: actions/cache/restore@v4
+        with:
+          path: research/meme/ohlcv_cache.json
+          key: meme-ohlcv-${{ github.run_id }}
+          restore-keys: meme-ohlcv-
+      - name: Score
+        run: |
+          mkdir -p research/meme/out
+          timeout 6000 python3 -I research/meme/meme_score.py --rec rec --fetch \
+            | tee research/meme/out/meme-score-${{ inputs.tag }}.txt
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: research/meme/ohlcv_cache.json
+          key: meme-ohlcv-${{ github.run_id }}
+      - name: Commit the score
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/meme/out/ || true
+          git commit -m "meme: score ${{ inputs.tag }}" || exit 0
+          git pull --rebase -q && git push

@@ -125,6 +125,20 @@ def net(x, stake=STAKE):
     return x * (1 - AMM) * (1 - AMM) - 5 * PRIO / stake
 
 
+def boot_day(byday, n=4000, seed=7):
+    """byday: day -> [profit per $1]. Mean per trade, CI resampling whole days."""
+    import random
+    ks = sorted(byday)
+    allv = [x for k in ks for x in byday[k]]
+    rnd = random.Random(seed)
+    sims = []
+    for _ in range(n):
+        pick = [x for _ in ks for x in byday[rnd.choice(ks)]]
+        sims.append(st.mean(pick))
+    sims.sort()
+    return st.mean(allv), sims[int(0.025 * n)], sims[int(0.975 * n) - 1]
+
+
 def fetch_ohlcv(cl, addr, t0):
     r = cl.get(f"/networks/solana/pools/{addr}/ohlcv/minute",
                {"aggregate": 1, "before_timestamp": t0 + 3 * 3600, "limit": 300, "currency": "usd"})
@@ -171,14 +185,29 @@ def main():
         print(f"\n{label}: signals {len(sig)}, simulated {len(out)}")
         if not out:
             continue
-        xs = [net(s["x"]) for _, s in out]
-        win = sum(x > 1 for x in xs) / len(xs)
-        rug = sum(s["rug"] for _, s in out) / len(out)
+        days_all = sorted({time.strftime("%Y-%m-%d", time.gmtime(p["ts"])) for p, _ in out})
+        cut = days_all[: max(1, int(len(days_all) * 0.6))]
+        for stake in (STAKE, 5.0):
+            for part, keep in (("all days", None), ("train (first 60% of days)", True),
+                               ("holdout (the rest)", False)):
+                sel = [(p, s) for p, s in out if keep is None or
+                       (time.strftime("%Y-%m-%d", time.gmtime(p["ts"])) in cut) == keep]
+                if not sel:
+                    print(f"  ${stake:.0f} {part}: no trades")
+                    continue
+                xs = [net(s["x"], stake) for _, s in sel]
+                win = sum(x > 1 for x in xs) / len(xs)
+                rug = sum(s["rug"] for _, s in sel) / len(sel)
+                byday = defaultdict(list)
+                for (p, s), x in zip(sel, xs):
+                    byday[time.strftime("%Y-%m-%d", time.gmtime(p["ts"]))].append(x - 1)
+                ev, lo, hi = boot_day(byday)
+                print(f"  ${stake:.0f} {part}: n={len(xs)} days={len(byday)} win {win:.0%}  "
+                      f"multiple {st.mean(xs):.3f}  profit per $1 {ev:+.3f} [{lo:+.3f}, {hi:+.3f}]  "
+                      f"rugged {rug:.0%}  median hold {st.median(s['held'] for _, s in sel) / 60:.0f} min")
         byday = defaultdict(list)
-        for (p, s), x in zip(out, xs):
-            byday[time.strftime("%Y-%m-%d", time.gmtime(p["ts"]))].append(x - 1)
-        print(f"  win {win:.0%}  multiple {st.mean(xs):.3f}  profit per $1 {st.mean(xs) - 1:+.3f}  "
-              f"rugged {rug:.0%}  days {len(byday)}  median hold {st.median(s['held'] for _, s in out) / 60:.0f} min")
+        for p, s in out:
+            byday[time.strftime("%Y-%m-%d", time.gmtime(p["ts"]))].append(net(s["x"]) - 1)
         for d, v in sorted(byday.items()):
             print(f"    {d}: n={len(v)} per $1 {st.mean(v):+.3f}")
     json.dump(cache, open(a.cache, "w"))

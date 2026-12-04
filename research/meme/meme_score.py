@@ -55,37 +55,59 @@ def night(ts):
     return 5 <= h < 13
 
 
-def signals(pools, tokens, lock_unknown_ok):
-    """First qualifying snapshot per pool. tokens: token -> sorted [(ts, row)]."""
+STAGES = ("universe", "night", "fields", "trigger", "not_pumped", "lock", "token_read",
+          "holders_top10", "authorities", "holders_growing")
+
+
+def signals(pools, tokens, lock_unknown_ok, funnel=None):
+    """First qualifying snapshot per pool. tokens: token -> sorted [(ts, row)].
+    funnel: optional dict stage -> set of pool addrs that reached that stage on some snapshot."""
     out, done = [], set()
+    f = funnel if funnel is not None else defaultdict(set)
+
+    def hit(stage, a):
+        f[stage].add(a)
+
     for p in sorted(pools, key=lambda r: r["ts"]):
         a = p.get("addr")
-        if not a or a in done or not R.universe(p, p["ts"]) or not night(p["ts"]):
+        if not a or a in done or not R.universe(p, p["ts"]):
             continue
+        hit("universe", a)
+        if not night(p["ts"]):
+            continue
+        hit("night", a)
         h1 = p.get("vol_h1")
         b, s = p.get("buys_m5"), p.get("sells_m5")
         if h1 is None or not b or s is None:
             continue
+        hit("fields", a)
         if not (p["vol_m5"] > 5 * h1 / 12 and b / (b + s) > 0.70):
             continue
+        hit("trigger", a)
         if (p.get("chg_h1") or 0) > 300:
             continue
+        hit("not_pumped", a)
         lk = p.get("locked")
         if lk is None and not lock_unknown_ok:
             continue
         if lk is not None and lk < 90:
             continue
+        hit("lock", a)
         tr = [t for ts_, t in tokens.get(p.get("token"), []) if ts_ <= p["ts"] and p["ts"] - ts_ <= 900]
         if not tr:
             continue
+        hit("token_read", a)
         t = tr[-1]
         if (t.get("holders") or 0) < 300 or t.get("top10") is None or t["top10"] >= 35:
             continue
+        hit("holders_top10", a)
         if t.get("mint_auth") not in (None, "no", "") or t.get("freeze_auth") not in (None, "no", ""):
             continue
+        hit("authorities", a)
         prev = [x for ts_, x in tokens.get(p["token"], []) if ts_ < p["ts"] - 120]
         if len(prev) >= 1 and (prev[-1].get("holders") or 0) >= t["holders"]:
             continue
+        hit("holders_growing", a)
         done.add(a)
         out.append(p)
     return out
@@ -166,11 +188,19 @@ def main():
     print(f"rows {len(pools)} pools {len(res)} token reads {sum(map(len, toks.values()))} days {days}")
     uni = {p["addr"] for p in pools if R.universe(p, p["ts"])}
     print(f"pools ever in the prompt's universe: {len(uni)}")
+    utok = {p.get("token") for p in pools if p["addr"] in uni}
+    print(f"their tokens with any holder/authority read: {sum(1 for t in utok if t in toks)} of {len(utok)}")
+    for k in ("vol_h1", "buys_m5", "sells_m5", "chg_h1", "locked"):
+        n = sum(1 for p in pools if p["addr"] in uni and p.get(k) is None)
+        print(f"  universe snapshots missing {k}: {n}")
     cache = json.load(open(a.cache)) if os.path.exists(a.cache) else {}
     cl = R.Client() if a.fetch else None
     for lock_ok in (False, True):
-        sig = signals(pools, toks, lock_ok)
+        fun = defaultdict(set)
+        sig = signals(pools, toks, lock_ok, fun)
         label = "LP lock required" if not lock_ok else "LP lock unknown allowed"
+        print(f"\n{label} funnel (distinct pools reaching each stage on any snapshot): "
+              + ", ".join(f"{k} {len(fun[k])}" for k in STAGES))
         out = []
         for p in sig:
             key = f"{p['addr']}:{p['ts']}"

@@ -59,7 +59,7 @@ STAGES = ("universe", "night", "fields", "trigger", "not_pumped", "lock", "token
           "holders_top10", "authorities", "holders_growing")
 
 
-def signals(pools, tokens, lock_unknown_ok, funnel=None):
+def signals(pools, tokens, lock_unknown_ok, funnel=None, token_rules=True, trigger=True):
     """First qualifying snapshot per pool. tokens: token -> sorted [(ts, row)].
     funnel: optional dict stage -> set of pool addrs that reached that stage on some snapshot."""
     out, done = [], set()
@@ -81,7 +81,7 @@ def signals(pools, tokens, lock_unknown_ok, funnel=None):
         if h1 is None or not b or s is None:
             continue
         hit("fields", a)
-        if not (p["vol_m5"] > 5 * h1 / 12 and b / (b + s) > 0.70):
+        if trigger and not (p["vol_m5"] > 5 * h1 / 12 and b / (b + s) > 0.70):
             continue
         hit("trigger", a)
         if (p.get("chg_h1") or 0) > 300:
@@ -93,6 +93,10 @@ def signals(pools, tokens, lock_unknown_ok, funnel=None):
         if lk is not None and lk < 90:
             continue
         hit("lock", a)
+        if not token_rules:
+            done.add(a)
+            out.append(p)
+            continue
         tr = [t for ts_, t in tokens.get(p.get("token"), []) if ts_ <= p["ts"] and p["ts"] - ts_ <= 900]
         if not tr:
             continue
@@ -195,10 +199,22 @@ def main():
         print(f"  universe snapshots missing {k}: {n}")
     cache = json.load(open(a.cache)) if os.path.exists(a.cache) else {}
     cl = R.Client() if a.fetch else None
-    for lock_ok in (False, True):
+    variants = (
+        ("LP lock required", dict(lock_unknown_ok=False)),
+        ("LP lock unknown allowed", dict(lock_unknown_ok=True)),
+        # The recorder read holders/top-10/authorities for too few tokens to meet any trigger, so
+        # these two test only the part of the prompt the data reaches, and say so.
+        ("TRIGGER ONLY (holder, top-10, authority rules NOT applied: no reads)",
+         dict(lock_unknown_ok=True, token_rules=False)),
+        ("CONTROL: night-window universe pools, no trigger (random 120, seed 7)",
+         dict(lock_unknown_ok=True, token_rules=False, trigger=False)),
+    )
+    for label, kw in variants:
         fun = defaultdict(set)
-        sig = signals(pools, toks, lock_ok, fun)
-        label = "LP lock required" if not lock_ok else "LP lock unknown allowed"
+        sig = signals(pools, toks, funnel=fun, **kw)
+        if not kw.get("trigger", True):
+            rnd = __import__("random").Random(7)
+            sig = rnd.sample(sig, min(120, len(sig)))
         print(f"\n{label} funnel (distinct pools reaching each stage on any snapshot): "
               + ", ".join(f"{k} {len(fun[k])}" for k in STAGES))
         out = []

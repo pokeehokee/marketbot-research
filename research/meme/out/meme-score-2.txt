@@ -1,0 +1,16 @@
+rows 1186668 pools 11319 token reads 549 days ['2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04']
+pools ever in the prompt's universe: 2119
+their tokens with any holder/authority read: 253 of 2115
+  universe snapshots missing vol_h1: 0
+  universe snapshots missing buys_m5: 0
+  universe snapshots missing sells_m5: 0
+  universe snapshots missing chg_h1: 0
+  universe snapshots missing locked: 104717
+
+LP lock required funnel (distinct pools reaching each stage on any snapshot): universe 2119, night 731, fields 731, trigger 60, not_pumped 51, lock 0, token_read 0, holders_top10 0, authorities 0, holders_growing 0
+
+LP lock required: signals 0, simulated 0
+
+LP lock unknown allowed funnel (distinct pools reaching each stage on any snapshot): universe 2119, night 731, fields 731, trigger 60, not_pumped 51, lock 50, token_read 0, holders_top10 0, authorities 0, holders_growing 0
+
+LP lock unknown allowed: signals 0, simulated 0

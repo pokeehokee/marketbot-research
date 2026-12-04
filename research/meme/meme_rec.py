@@ -146,6 +146,15 @@ def token_row(d, now, token):
                                                          "websites", "image")}}
 
 
+def triggered(p):
+    """The prompt's entry trigger on one snapshot: 5m volume > 5x the 1h average per 5m and
+    buys > 70% of 5m transactions."""
+    h1, m5, b, sl = p.get("vol_h1"), p.get("vol_m5"), p.get("buys_m5"), p.get("sells_m5")
+    if not h1 or m5 is None or not b or sl is None:
+        return False
+    return m5 > 5 * h1 / 12 and b / (b + sl) > 0.70
+
+
 def universe(p, now):
     """The prompt's universe: launched or migrated in the last 6h, liquidity >= $40k,
     5-minute volume >= $25k. (Holders >= 300 needs token info, so it is checked later.)"""
@@ -244,7 +253,10 @@ def loop(a, c, state, pf, tf, end, log):
                 pf.write(json.dumps(p) + "\n")
             elif universe(p, now):
                 pf.write(json.dumps(p) + "\n")
-        for addr, p in fresh.items():
+        # Pools showing the volume trigger are read FIRST: on 2026-12-04 none of the 51 night
+        # triggers in 8 days had a token read within 15 minutes, because the call budget ran out
+        # on untriggered pools, so the holder and rug rules could not be scored at all.
+        for addr, p in sorted(fresh.items(), key=lambda kv: not triggered(kv[1])):
             tok = p["token"]
             if not tok or not universe(p, now) or time.time() > end:
                 continue

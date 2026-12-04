@@ -1,0 +1,15 @@
+BTC hourly symbols seen 2437, settled with a resolution 2245, with a ladder entry 1660, entry AND resolution 1559
+ladder config (skip 3/10/21/23 ET), fee 0: n=1304 days=8 lost=29 implied=84.8 ratio=0.34 EV=+4.28c [+3.18, +5.20] halves +5.04c / +3.62c per day +6.97 $/contract-lot
+same, 1c/contract maker fee (after the waiver): n=1304 days=8 lost=29 implied=84.8 ratio=0.34 EV=+3.28c [+2.18, +4.20] halves +4.05c / +2.62c per day +5.34 $/contract-lot
+all hours, fee 0: n=1559 days=8 lost=33 implied=101.9 ratio=0.32 EV=+4.42c [+3.57, +5.21] halves +5.26c / +3.69c per day +8.61 $/contract-lot
+  side yes: n=639 days=8 lost=14 implied=40.8 ratio=0.34 EV=+4.19c [+3.19, +5.07] halves +4.76c / +3.63c per day +3.35 $/contract-lot
+  side no: n=665 days=8 lost=15 implied=44.0 ratio=0.34 EV=+4.36c [+2.73, +5.67] halves +5.36c / +3.62c per day +3.62 $/contract-lot
+  band 0.900-0.920: n=263 days=8 lost=17 implied=24.8 ratio=0.69 EV=+2.95c [-0.73, +6.01] halves +6.01c / +0.43c per day +0.97 $/contract-lot
+  band 0.920-0.940: n=356 days=8 lost=6 implied=26.7 ratio=0.22 EV=+5.82c [+4.49, +6.98] halves +6.40c / +5.27c per day +2.59 $/contract-lot
+  band 0.940-0.955: n=408 days=8 lost=5 implied=22.2 ratio=0.23 EV=+4.22c [+3.13, +5.16] halves +3.85c / +4.54c per day +2.15 $/contract-lot
+  band 0.955-0.961: n=277 days=8 lost=1 implied=11.1 ratio=0.09 EV=+3.64c [+3.15, +4.00] halves +4.00c / +3.38c per day +1.26 $/contract-lot
+
+fill diagnostic: 794 of 1304 entries have recorded prints; 128 touched (16% of recorded)
+  touched only (fills, queue ignored): n=128 days=8 lost=23 implied=9.4 ratio=2.44 EV=-10.61c [-21.15, -2.90] halves -9.93c / -10.93c per day -1.70 $/contract-lot
+  recorded but untouched: n=666 days=8 lost=6 implied=44.5 ratio=0.13 EV=+5.78c [+4.88, +6.66] halves +6.08c / +5.63c per day +4.82 $/contract-lot
+entries per event-hour: median 8.0, max 29, event-hours 150

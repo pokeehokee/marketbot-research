@@ -1,0 +1,22 @@
+B-01F buy the 20c drop on KXBTCD, instrument run, read 2026-12-06 14:16Z
+Rule: research/dropbuy/PREREG.md (frozen 2026-12-06 11:40Z). Paper only; nothing is placed.
+Coverage: 709 unskipped event-hours read, 694 settled, 33597 markets with candles, 0 without, 0 without spot
+Window check: the furthest triggering strike sat $2310 from spot at C-3000 (fetch window $2500)  WINDOW MAY CLIP
+Triggers 1567, entered 1563, no ask 4
+
+Instrument check only: NOT part of the verdict. B-01 read +6.1c [+0.3, +11.8] on ladder fills.
+Losing prints 191 (need 30), settle-days 37 (need 14), prints 552, deadline 2027-01-31
+Full window: +2.06c/ct [-1.45, +5.57] over 552 prints
+H1 (before 2026-11-12): +2.16c/ct [-2.56, +6.89] over 237 prints
+H2 (from 2026-11-14):   +1.45c/ct [-3.77, +6.67] over 286 prints
+Loss ratio (lost contracts / implied at the price paid): 0.90 (PASS needs < 0.9)
+Total $+225.54 on 10941 contracts, 1072/1563 won, 42.2 entries per settle-day, mean entry 0.650
+DSR (reported, not gating): 0.184 at N 91, 0.056 at N 1474
+
+Sensitivities (reported, not gating):
+  entry at the trigger candle's own ask: +2.00c/ct [-1.58, +5.59] over 552 prints
+  entry at the worst ask in the entry minute: -6.59c/ct [-10.17, -3.02] over 551 prints
+  tape-backed entries: 1546 of 1563 read (99%); on those alone +2.13c/ct [-1.37, +5.63] over 552 prints
+  calm vs wild (60-min realised vol at trigger, split at median 0.56%):
+    calm 782: +4.79c/ct [+1.07, +8.52] over 398 prints
+    wild 781: -0.67c/ct [-6.49, +5.14] over 196 prints

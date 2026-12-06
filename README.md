@@ -14,6 +14,9 @@ no account data, no orders. Each script refuses any host or path not on its own 
 - `research/fills/`: Kalshi order books every 20 minutes for the sports-longshot and temperature
   fill test (scored after 2026-12-09). Each run's export is an artifact `fill-books-<run id>`,
   kept 30 days. It stops itself after the window.
+- `research/dropbuy/`: B-01F, a pre-registered forward paper test of buying a KXBTCD strike
+  after its bid drops 20c (rule frozen in `PREREG.md` before any forward data). Scored daily
+  from public candlesticks; `out/score-forward.txt` holds the running verdict.
 
 GitHub pauses scheduled workflows in a public repository after 60 days without a commit.
 

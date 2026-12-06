@@ -1,0 +1,59 @@
+name: B-01F buy-the-drop forward paper test (public research repo)
+
+# Pre-registered in research/dropbuy/PREREG.md (frozen 2026-12-06 11:40Z) and as B-01F in
+# marketbot-android research/screen/trials.csv. Each day: read every settled unskipped KXBTCD
+# hour since 2026-12-06T14:00Z from Kalshi's public candlesticks, apply the frozen rule, score.
+# Read-only and unauthenticated: no secret is referenced and nothing here can place an order.
+# A missed day is NOT lost: candles and results stay readable, so the next run reads the gap.
+on:
+  schedule:
+    - cron: "41 13 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "forward (the test) or instrument (2026-10-27..12-05, not part of the verdict)"
+        default: forward
+        type: choice
+        options: [forward, instrument]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dropbuy-${{ inputs.mode || 'forward' }}
+  cancel-in-progress: false
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    env:
+      MODE: ${{ inputs.mode || 'forward' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore the cache
+        uses: actions/cache/restore@v4
+        with:
+          path: research/dropbuy/cache
+          key: dropbuy-${{ env.MODE }}-${{ github.run_id }}
+          restore-keys: dropbuy-${{ env.MODE }}-
+      - name: Tests
+        run: python3 -m unittest discover -s research/dropbuy -p 'test_*.py'
+      - name: Score
+        run: |
+          set -o pipefail
+          python3 -I research/dropbuy/drop_buy.py "$MODE" --budget-min 150 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save the cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: research/dropbuy/cache
+          key: dropbuy-${{ env.MODE }}-${{ github.run_id }}
+      - name: Commit the score
+        if: success()
+        run: |
+          git config user.name "dropbuy"
+          git config user.email "actions@users.noreply.github.com"
+          git add research/dropbuy/out/score-"$MODE".txt research/dropbuy/out/trades-"$MODE".csv* || true
+          git commit -m "dropbuy: $MODE score $(date -u +%F)" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i * 7)); done

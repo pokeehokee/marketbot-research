@@ -85,3 +85,11 @@ settle-days**. If that has not happened by **2027-01-31**, the verdict is read t
   ladder-eligible strike, which needs no ladder and is the tradeable population, but is not
   the same sample.
 - One regime at a time: the result describes the weeks it runs in.
+
+## Implementation note, added 2026-12-06 14:20Z (after the freeze, before any forward score)
+
+The scorer reads strikes within a fixed dollar distance of spot at C-3000. The instrument run
+found a triggering strike $2,310 from spot against a $2,500 window, close enough that some
+eligible strikes may have been missed, so the window was widened to $3,500. This changes which
+strikes are READ, not the rule: the population is still every ladder-eligible strike-side.
+No forward hour had been scored when it changed.

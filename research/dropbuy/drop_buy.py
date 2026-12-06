@@ -19,7 +19,7 @@ import rule as R  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 MON = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
-WIN = 2500            # strikes within $2500 of spot at C-3000 are read; checked against the band below
+WIN = 3500            # strikes within $3500 of spot at C-3000 are read (was 2500: the instrument run reached $2310); checked below
 SETTLE_LAG = 2 * 3600
 RETRY_NONE = 3 * 86400  # an event with no result yet is asked again for three days
 INSTRUMENT = (int(datetime(2026, 10, 27, tzinfo=timezone.utc).timestamp()),

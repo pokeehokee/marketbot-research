@@ -1,0 +1,10 @@
+B-01F buy the 20c drop on KXBTCD, forward run, read 2026-12-06 14:17Z
+Rule: research/dropbuy/PREREG.md (frozen 2026-12-06 11:40Z). Paper only; nothing is placed.
+Coverage: 0 unskipped event-hours read, 0 settled, 0 markets with candles, 0 without, 0 without spot
+Window check: the furthest triggering strike sat $0 from spot at C-3000 (fetch window $3500)  ok
+Triggers 0, entered 0, no ask 0
+
+VERDICT: NOT YET (0 of 30 losing prints, 0 of 14 days)
+Losing prints 0 (need 30), settle-days 0 (need 14), prints 0, deadline 2027-01-31
+Full window: n/a
+Loss ratio (lost contracts / implied at the price paid): n/a (PASS needs < 0.9)

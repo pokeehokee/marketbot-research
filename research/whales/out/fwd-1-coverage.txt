@@ -1,7 +1,7 @@
-events 2925
+events 3216
 wallets 203 read 203 unread 0
-capped_by_10000_fill_limit 8
-fills_btc_eth_sol 62350
-candles BTC 14209 1795637100 1796489580
-candles ETH 14209 1795637100 1796489580
-candles SOL 14209 1795637100 1796489580
+capped_by_10000_fill_limit 2
+fills_btc_eth_sol 22961
+candles BTC 15643 1795637100 1796575620
+candles ETH 15643 1795637100 1796575620
+candles SOL 15643 1795637100 1796575620

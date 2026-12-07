@@ -1,0 +1,11 @@
+00:13:18 cutoff: {'market_positions_last_updated_ts': '2026-10-07T00:00:00Z', 'market_settled_ts': '2026-10-07T00:00:00Z', 'orders_updated_ts': '2026-11-22T00:00:00Z', 'trades_created_ts': '2026-10-07T00:00:00Z'}
+00:13:18 window 1794765600 to 1795910399, series KXETH15M
+00:13:19 KXETH15M: 1256 settled
+00:13:19 1256 markets to read
+00:24:34 /markets/trades {'ticker': 'KXETH15M-26NOV250715-15', 'min_ts': 1795608000, 'max_ts': 1795608901, 'limit': 1000}: HTTP 429
+00:24:35 /markets/trades {'ticker': 'KXETH15M-26NOV250830-30', 'min_ts': 1795612500, 'max_ts': 1795613401, 'limit': 1000}: HTTP 429
+00:30:06 /markets/trades {'ticker': 'KXETH15M-26NOV230815-15', 'min_ts': 1795438800, 'max_ts': 1795439701, 'limit': 1000}: HTTP 429
+00:38:24 /markets/trades {'ticker': 'KXETH15M-26NOV192345-45', 'min_ts': 1795149000, 'max_ts': 1795149901, 'limit': 1000}: HTTP 429
+00:48:24 read 1252, failed 4, unread 4
+00:48:24 coverage ('KXETH15M', 1256, 1252, 1794765600.0, 1795909500.0)
+00:48:24 rows 41530

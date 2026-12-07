@@ -1,8 +1,7 @@
-00:48:48 cutoff: {'market_positions_last_updated_ts': '2026-10-07T00:00:00Z', 'market_settled_ts': '2026-10-07T00:00:00Z', 'orders_updated_ts': '2026-11-22T00:00:00Z', 'trades_created_ts': '2026-10-07T00:00:00Z'}
-00:48:48 window 1793620800 to 1794765599, series KXXRP15M
-00:48:48 KXXRP15M: 1256 settled
-00:48:48 1256 markets to read
-01:06:26 /markets/trades {'ticker': 'KXXRP15M-26NOV080130-30', 'min_ts': 1794118500, 'max_ts': 1794119401, 'limit': 1000}: HTTP 429
-01:17:07 read 1255, failed 1, unread 1
-01:17:07 coverage ('KXXRP15M', 1256, 1255, 1793620800.0, 1794764700.0)
-01:17:07 rows 38791
+04:38:06 cutoff: {'market_positions_last_updated_ts': '2026-10-07T00:00:00Z', 'market_settled_ts': '2026-10-07T00:00:00Z', 'orders_updated_ts': '2026-11-22T00:00:00Z', 'trades_created_ts': '2026-10-07T00:00:00Z'}
+04:38:06 window 1793620800 to 1794765599, series KXXRP15M
+04:38:06 1 markets to read
+04:38:07 1 markets read, 0 failed, 0 min
+04:38:07 read 1, failed 0, unread 0
+04:38:07 coverage ('KXXRP15M', 1256, 1256, 1793620800.0, 1794764700.0)
+04:38:07 rows 38814

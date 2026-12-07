@@ -1,7 +1,6 @@
-01:05:59 cutoff: {'market_positions_last_updated_ts': '2026-10-07T00:00:00Z', 'market_settled_ts': '2026-10-07T00:00:00Z', 'orders_updated_ts': '2026-11-22T00:00:00Z', 'trades_created_ts': '2026-10-07T00:00:00Z'}
-01:05:59 window 1792476000 to 1793620799, series KXDOGE15M
-01:06:00 KXDOGE15M: 1256 settled
-01:06:00 1256 markets to read
-01:27:27 read 1256, failed 0, unread 0
-01:27:27 coverage ('KXDOGE15M', 1256, 1256, 1792476000.0, 1793619900.0)
-01:27:27 rows 35167
+04:38:17 cutoff: {'market_positions_last_updated_ts': '2026-10-07T00:00:00Z', 'market_settled_ts': '2026-10-07T00:00:00Z', 'orders_updated_ts': '2026-11-22T00:00:00Z', 'trades_created_ts': '2026-10-07T00:00:00Z'}
+04:38:17 window 1792476000 to 1793620799, series KXDOGE15M
+04:38:17 0 markets to read
+04:38:17 read 0, failed 0, unread 0
+04:38:17 coverage ('KXDOGE15M', 1256, 1256, 1792476000.0, 1793619900.0)
+04:38:17 rows 35167

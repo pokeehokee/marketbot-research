@@ -1,7 +1,6 @@
-00:39:40 cutoff: {'market_positions_last_updated_ts': '2026-10-07T00:00:00Z', 'market_settled_ts': '2026-10-07T00:00:00Z', 'orders_updated_ts': '2026-11-22T00:00:00Z', 'trades_created_ts': '2026-10-07T00:00:00Z'}
-00:39:40 window 1793620800 to 1794765599, series KXSOL15M
-00:39:40 KXSOL15M: 1256 settled
-00:39:40 1256 markets to read
-01:05:48 read 1256, failed 0, unread 0
-01:05:48 coverage ('KXSOL15M', 1256, 1256, 1793620800.0, 1794764700.0)
-01:05:49 rows 37778
+04:37:55 cutoff: {'market_positions_last_updated_ts': '2026-10-07T00:00:00Z', 'market_settled_ts': '2026-10-07T00:00:00Z', 'orders_updated_ts': '2026-11-22T00:00:00Z', 'trades_created_ts': '2026-10-07T00:00:00Z'}
+04:37:55 window 1793620800 to 1794765599, series KXSOL15M
+04:37:55 0 markets to read
+04:37:55 read 0, failed 0, unread 0
+04:37:55 coverage ('KXSOL15M', 1256, 1256, 1793620800.0, 1794764700.0)
+04:37:55 rows 37778

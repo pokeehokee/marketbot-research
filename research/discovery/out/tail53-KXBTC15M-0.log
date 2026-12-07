@@ -1,0 +1,73 @@
+00:13:19 cutoff: {'market_positions_last_updated_ts': '2026-10-07T00:00:00Z', 'market_settled_ts': '2026-10-07T00:00:00Z', 'orders_updated_ts': '2026-11-22T00:00:00Z', 'trades_created_ts': '2026-10-07T00:00:00Z'}
+00:13:19 window 1791331200 to 1792475999, series KXBTC15M
+00:13:19 KXBTC15M: 1256 settled
+00:13:19 1256 markets to read
+00:15:51 /markets/trades {'ticker': 'KXBTC15M-26OCT200130-30', 'min_ts': 1792473300, 'max_ts': 1792474201, 'limit': 1000}: HTTP 429
+00:17:24 /markets/trades {'ticker': 'KXBTC15M-26OCT192200-00', 'min_ts': 1792460700, 'max_ts': 1792461601, 'limit': 1000}: HTTP 429
+00:17:48 /markets/trades {'ticker': 'KXBTC15M-26OCT192145-45', 'min_ts': 1792459800, 'max_ts': 1792460701, 'limit': 1000}: HTTP 429
+00:18:38 /markets/trades {'ticker': 'KXBTC15M-26OCT191945-45', 'min_ts': 1792452600, 'max_ts': 1792453501, 'limit': 1000}: HTTP 429
+00:22:10 /markets/trades {'ticker': 'KXBTC15M-26OCT191830-30', 'min_ts': 1792448100, 'max_ts': 1792449001, 'limit': 1000}: HTTP 429
+00:24:44 59 markets read, 5 failed, 11 min
+00:26:19 /markets/trades {'ticker': 'KXBTC15M-26OCT190815-15', 'min_ts': 1792411200, 'max_ts': 1792412101, 'limit': 1000}: HTTP 429
+00:31:39 /markets/trades {'ticker': 'KXBTC15M-26OCT182300-00', 'min_ts': 1792377900, 'max_ts': 1792378801, 'limit': 1000}: HTTP 429
+00:31:41 /markets/trades {'ticker': 'KXBTC15M-26OCT182245-45', 'min_ts': 1792377000, 'max_ts': 1792377901, 'limit': 1000}: HTTP 429
+00:32:21 /markets/trades {'ticker': 'KXBTC15M-26OCT190015-15', 'min_ts': 1792382400, 'max_ts': 1792383301, 'limit': 1000}: HTTP 429
+00:34:06 /markets/trades {'ticker': 'KXBTC15M-26OCT182015-15', 'min_ts': 1792368000, 'max_ts': 1792368901, 'limit': 1000}: HTTP 429
+00:37:45 /markets/trades {'ticker': 'KXBTC15M-26OCT181415-15', 'min_ts': 1792346400, 'max_ts': 1792347301, 'limit': 1000}: HTTP 429
+00:39:02 /markets/trades {'ticker': 'KXBTC15M-26OCT181245-45', 'min_ts': 1792341000, 'max_ts': 1792341901, 'limit': 1000}: HTTP 429
+00:50:12 /markets/trades {'ticker': 'KXBTC15M-26OCT171630-30', 'min_ts': 1792268100, 'max_ts': 1792269001, 'limit': 1000}: HTTP 429
+00:57:25 /markets/trades {'ticker': 'KXBTC15M-26OCT170715-15', 'min_ts': 1792234800, 'max_ts': 1792235701, 'limit': 1000}: HTTP 429
+00:59:36 /markets/trades {'ticker': 'KXBTC15M-26OCT170200-00', 'min_ts': 1792215900, 'max_ts': 1792216801, 'limit': 1000}: HTTP 429
+01:01:08 /markets/trades {'ticker': 'KXBTC15M-26OCT170015-15', 'min_ts': 1792209600, 'max_ts': 1792210501, 'limit': 1000}: HTTP 429
+01:03:37 /markets/trades {'ticker': 'KXBTC15M-26OCT162115-15', 'min_ts': 1792198800, 'max_ts': 1792199701, 'limit': 1000}: HTTP 429
+01:05:36 /markets/trades {'ticker': 'KXBTC15M-26OCT161930-30', 'min_ts': 1792192500, 'max_ts': 1792193401, 'limit': 1000}: HTTP 429
+01:18:54 /markets/trades {'ticker': 'KXBTC15M-26OCT152345-45', 'min_ts': 1792121400, 'max_ts': 1792122301, 'limit': 1000}: HTTP 429
+01:20:33 /markets/trades {'ticker': 'KXBTC15M-26OCT152045-45', 'min_ts': 1792110600, 'max_ts': 1792111501, 'limit': 1000}: HTTP 429
+01:21:55 /markets/trades {'ticker': 'KXBTC15M-26OCT151930-30', 'min_ts': 1792106100, 'max_ts': 1792107001, 'limit': 1000}: HTTP 429
+01:22:17 /markets/trades {'ticker': 'KXBTC15M-26OCT151800-00', 'min_ts': 1792100700, 'max_ts': 1792101601, 'limit': 1000}: HTTP 429
+01:24:14 /markets/trades {'ticker': 'KXBTC15M-26OCT151600-00', 'min_ts': 1792093500, 'max_ts': 1792094401, 'limit': 1000}: HTTP 429
+01:25:05 /markets/trades {'ticker': 'KXBTC15M-26OCT151400-00', 'min_ts': 1792086300, 'max_ts': 1792087201, 'limit': 1000}: HTTP 429
+01:30:47 /markets/trades {'ticker': 'KXBTC15M-26OCT150300-00', 'min_ts': 1792046700, 'max_ts': 1792047601, 'limit': 1000}: HTTP 429
+01:30:49 /markets/trades {'ticker': 'KXBTC15M-26OCT150700-00', 'min_ts': 1792061100, 'max_ts': 1792062001, 'limit': 1000}: HTTP 429
+01:31:35 /markets/trades {'ticker': 'KXBTC15M-26OCT150145-45', 'min_ts': 1792042200, 'max_ts': 1792043101, 'limit': 1000}: HTTP 429
+01:33:16 /markets/trades {'ticker': 'KXBTC15M-26OCT150000-00', 'min_ts': 1792035900, 'max_ts': 1792036801, 'limit': 1000}: HTTP 429
+01:41:21 /markets/trades {'ticker': 'KXBTC15M-26OCT141530-30', 'min_ts': 1792005300, 'max_ts': 1792006201, 'limit': 1000}: HTTP 429
+01:42:38 /markets/trades {'ticker': 'KXBTC15M-26OCT141300-00', 'min_ts': 1791996300, 'max_ts': 1791997201, 'limit': 1000}: HTTP 429
+01:43:07 /markets/trades {'ticker': 'KXBTC15M-26OCT141230-30', 'min_ts': 1791994500, 'max_ts': 1791995401, 'limit': 1000}: HTTP 429
+01:44:52 /markets/trades {'ticker': 'KXBTC15M-26OCT140830-30', 'min_ts': 1791980100, 'max_ts': 1791981001, 'limit': 1000}: HTTP 429
+01:47:05 /markets/trades {'ticker': 'KXBTC15M-26OCT140515-15', 'min_ts': 1791968400, 'max_ts': 1791969301, 'limit': 1000}: HTTP 429
+02:03:00 /markets/trades {'ticker': 'KXBTC15M-26OCT130400-00', 'min_ts': 1791877500, 'max_ts': 1791878401, 'limit': 1000}: HTTP 429
+02:07:21 /markets/trades {'ticker': 'KXBTC15M-26OCT122230-30', 'min_ts': 1791857700, 'max_ts': 1791858601, 'limit': 1000}: HTTP 429
+02:10:04 /markets/trades {'ticker': 'KXBTC15M-26OCT122100-00', 'min_ts': 1791852300, 'max_ts': 1791853201, 'limit': 1000}: HTTP 429
+02:14:03 /markets/trades {'ticker': 'KXBTC15M-26OCT121415-15', 'min_ts': 1791828000, 'max_ts': 1791828901, 'limit': 1000}: HTTP 429
+02:14:19 /markets/trades {'ticker': 'KXBTC15M-26OCT121200-00', 'min_ts': 1791819900, 'max_ts': 1791820801, 'limit': 1000}: HTTP 429
+02:21:31 /markets/trades {'ticker': 'KXBTC15M-26OCT112345-45', 'min_ts': 1791775800, 'max_ts': 1791776701, 'limit': 1000}: HTTP 429
+02:24:03 /markets/trades {'ticker': 'KXBTC15M-26OCT111830-30', 'min_ts': 1791756900, 'max_ts': 1791757801, 'limit': 1000}: HTTP 429
+02:25:15 /markets/trades {'ticker': 'KXBTC15M-26OCT111645-45', 'min_ts': 1791750600, 'max_ts': 1791751501, 'limit': 1000}: HTTP 429
+02:29:26 /markets/trades {'ticker': 'KXBTC15M-26OCT111045-45', 'min_ts': 1791729000, 'max_ts': 1791729901, 'limit': 1000}: HTTP 429
+02:34:41 /markets/trades {'ticker': 'KXBTC15M-26OCT110100-00', 'min_ts': 1791693900, 'max_ts': 1791694801, 'limit': 1000}: HTTP 429
+02:38:25 /markets/trades {'ticker': 'KXBTC15M-26OCT102000-00', 'min_ts': 1791675900, 'max_ts': 1791676801, 'limit': 1000}: HTTP 429
+02:48:01 /markets/trades {'ticker': 'KXBTC15M-26OCT100600-00', 'min_ts': 1791625500, 'max_ts': 1791626401, 'limit': 1000}: HTTP 429
+02:58:06 /markets/trades {'ticker': 'KXBTC15M-26OCT091445-45', 'min_ts': 1791570600, 'max_ts': 1791571501, 'limit': 1000}: HTTP 429
+02:59:26 /markets/trades {'ticker': 'KXBTC15M-26OCT091500-00', 'min_ts': 1791571500, 'max_ts': 1791572401, 'limit': 1000}: HTTP 429
+03:00:05 /markets/trades {'ticker': 'KXBTC15M-26OCT091145-45', 'min_ts': 1791559800, 'max_ts': 1791560701, 'limit': 1000}: HTTP 429
+03:00:41 /markets/trades {'ticker': 'KXBTC15M-26OCT091030-30', 'min_ts': 1791555300, 'max_ts': 1791556201, 'limit': 1000}: HTTP 429
+03:02:23 /markets/trades {'ticker': 'KXBTC15M-26OCT090745-45', 'min_ts': 1791545400, 'max_ts': 1791546301, 'limit': 1000}: HTTP 429
+03:02:23 /markets/trades {'ticker': 'KXBTC15M-26OCT090645-45', 'min_ts': 1791541800, 'max_ts': 1791542701, 'limit': 1000}: HTTP 429
+03:05:01 /markets/trades {'ticker': 'KXBTC15M-26OCT090200-00', 'min_ts': 1791524700, 'max_ts': 1791525601, 'limit': 1000}: HTTP 429
+03:07:12 /markets/trades {'ticker': 'KXBTC15M-26OCT082330-30', 'min_ts': 1791515700, 'max_ts': 1791516601, 'limit': 1000}: HTTP 429
+03:16:18 /markets/trades {'ticker': 'KXBTC15M-26OCT081130-30', 'min_ts': 1791472500, 'max_ts': 1791473401, 'limit': 1000}: HTTP 429
+03:18:10 /markets/trades {'ticker': 'KXBTC15M-26OCT081215-15', 'min_ts': 1791475200, 'max_ts': 1791476101, 'limit': 1000}: HTTP 429
+03:24:37 /markets/trades {'ticker': 'KXBTC15M-26OCT072130-30', 'min_ts': 1791422100, 'max_ts': 1791423001, 'limit': 1000}: HTTP 429
+03:25:43 /markets/trades {'ticker': 'KXBTC15M-26OCT071845-45', 'min_ts': 1791412200, 'max_ts': 1791413101, 'limit': 1000}: HTTP 429
+03:28:32 /markets/trades {'ticker': 'KXBTC15M-26OCT071430-30', 'min_ts': 1791396900, 'max_ts': 1791397801, 'limit': 1000}: HTTP 429
+03:29:32 /markets/trades {'ticker': 'KXBTC15M-26OCT071230-30', 'min_ts': 1791389700, 'max_ts': 1791390601, 'limit': 1000}: HTTP 429
+03:33:25 /markets/trades {'ticker': 'KXBTC15M-26OCT070430-30', 'min_ts': 1791360900, 'max_ts': 1791361801, 'limit': 1000}: HTTP 429
+03:33:25 /markets/trades {'ticker': 'KXBTC15M-26OCT070415-15', 'min_ts': 1791360000, 'max_ts': 1791360901, 'limit': 1000}: HTTP 429
+03:33:37 /markets/trades {'ticker': 'KXBTC15M-26OCT070500-00', 'min_ts': 1791362700, 'max_ts': 1791363601, 'limit': 1000}: HTTP 429
+03:35:47 /markets/trades {'ticker': 'KXBTC15M-26OCT070015-15', 'min_ts': 1791345600, 'max_ts': 1791346501, 'limit': 1000}: HTTP 429
+03:36:13 /markets/trades {'ticker': 'KXBTC15M-26OCT070000-00', 'min_ts': 1791344700, 'max_ts': 1791345601, 'limit': 1000}: HTTP 429
+03:36:56 /markets/trades {'ticker': 'KXBTC15M-26OCT070030-30', 'min_ts': 1791346500, 'max_ts': 1791347401, 'limit': 1000}: HTTP 429
+03:37:52 read 1191, failed 65, unread 65
+03:37:52 coverage ('KXBTC15M', 1256, 1191, 1791331200.0, 1792475100.0)
+03:37:52 rows 44231

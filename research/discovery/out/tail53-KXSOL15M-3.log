@@ -1,0 +1,8 @@
+00:40:07 cutoff: {'market_positions_last_updated_ts': '2026-10-07T00:00:00Z', 'market_settled_ts': '2026-10-07T00:00:00Z', 'orders_updated_ts': '2026-11-22T00:00:00Z', 'trades_created_ts': '2026-10-07T00:00:00Z'}
+00:40:07 window 1794765600 to 1795910399, series KXSOL15M
+00:40:07 KXSOL15M: 1256 settled
+00:40:07 1256 markets to read
+00:42:56 /markets/trades {'ticker': 'KXSOL15M-26NOV280230-30', 'min_ts': 1795850100, 'max_ts': 1795851001, 'limit': 1000}: HTTP 429
+01:05:37 read 1255, failed 1, unread 1
+01:05:37 coverage ('KXSOL15M', 1256, 1255, 1794765600.0, 1795909500.0)
+01:05:38 rows 37538

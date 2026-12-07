@@ -1,0 +1,72 @@
+name: 15m crypto tail, 53 days (M-08)
+
+# Trial M-08: every taker trade on the five Kalshi 15-minute crypto series, Oct 7 to Nov 29 2026,
+# for the 1-2c tail sold as a maker. Read-only and unauthenticated: no secret is referenced anywhere
+# in this file. One job per series and date slice, each resumable from its own cached database.
+# Triggered by editing research/discovery/TAIL53 on main.
+on:
+  push:
+    branches: ["main"]
+    paths: ["research/discovery/TAIL53"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tail53
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        series: [KXBTC15M, KXETH15M, KXSOL15M, KXXRP15M, KXDOGE15M]
+        slice: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read parameters
+        id: p
+        run: grep -E '^(tag|from|to|slices|budget)=' research/discovery/TAIL53 >> "$GITHUB_OUTPUT"
+      - name: Restore this job's database (resume)
+        uses: actions/cache/restore@v4
+        with:
+          path: research/discovery/topfive_tail_*.db
+          key: tail53-${{ steps.p.outputs.tag }}-${{ matrix.series }}-${{ matrix.slice }}-${{ github.run_id }}
+          restore-keys: tail53-${{ steps.p.outputs.tag }}-${{ matrix.series }}-${{ matrix.slice }}-
+      - name: Tests
+        run: python3 -m unittest discover -s research/discovery -p 'test_top_five.py'
+      - name: Pull
+        run: |
+          set -o pipefail
+          mkdir -p research/discovery/out
+          timeout $(( ${{ steps.p.outputs.budget }} * 60 + 900 )) \
+            python3 -I research/discovery/top_five.py --job kalshi-tail-slice \
+              --series ${{ matrix.series }} --slice ${{ matrix.slice }} --slices ${{ steps.p.outputs.slices }} \
+              --from-date ${{ steps.p.outputs.from }} --to-date ${{ steps.p.outputs.to }} \
+              --budget-min ${{ steps.p.outputs.budget }} \
+            | tee research/discovery/out/tail53-${{ matrix.series }}-${{ matrix.slice }}.log
+      - name: Export what was read
+        if: failure()
+        run: |
+          python3 -I research/discovery/top_five.py --job kalshi-tail-slice --export-only \
+            --series ${{ matrix.series }} --slice ${{ matrix.slice }} --slices ${{ steps.p.outputs.slices }} \
+            --from-date ${{ steps.p.outputs.from }} --to-date ${{ steps.p.outputs.to }}
+      - name: Save this job's database
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: research/discovery/topfive_tail_*.db
+          key: tail53-${{ steps.p.outputs.tag }}-${{ matrix.series }}-${{ matrix.slice }}-${{ github.run_id }}
+      - name: Commit this job's output
+        if: always()
+        run: |
+          git config user.name "tail53"
+          git config user.email "actions@users.noreply.github.com"
+          git add research/discovery/out
+          git commit -m "tail53 output: ${{ matrix.series }} slice ${{ matrix.slice }}" || exit 0
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i * 9)); done

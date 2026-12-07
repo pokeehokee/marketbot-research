@@ -1,0 +1,8 @@
+# M-08 (pre-registered in marketbot-android research/screen/trials.csv before any of this data was read):
+# the Kalshi 15m crypto 1-2c tail, sold as a maker, on a fresh window, live tier only.
+# Edit this file on main to start the pull. Each of 20 jobs pulls one series and one quarter of the window.
+tag=tail53
+from=2026-10-07
+to=2026-11-29
+slices=4
+budget=300

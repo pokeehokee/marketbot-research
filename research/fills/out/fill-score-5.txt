@@ -1,0 +1,114 @@
+tape: 29958 markets, 26818 already read, 3140 to read
+  read 64/3140, failed 0, 48s
+  read 128/3140, failed 0, 92s
+  read 192/3140, failed 0, 136s
+  read 256/3140, failed 0, 174s
+  read 320/3140, failed 0, 195s
+  read 384/3140, failed 0, 231s
+  read 448/3140, failed 0, 279s
+  read 512/3140, failed 0, 320s
+  read 576/3140, failed 0, 355s
+  read 640/3140, failed 0, 390s
+  read 704/3140, failed 0, 426s
+  read 768/3140, failed 0, 461s
+  read 832/3140, failed 0, 496s
+  read 896/3140, failed 0, 516s
+  read 960/3140, failed 0, 550s
+  read 1024/3140, failed 0, 572s
+  read 1088/3140, failed 0, 607s
+  read 1152/3140, failed 0, 643s
+  read 1216/3140, failed 0, 678s
+  read 1280/3140, failed 0, 714s
+  read 1344/3140, failed 0, 749s
+  read 1408/3140, failed 0, 784s
+  read 1472/3140, failed 0, 804s
+  read 1536/3140, failed 0, 822s
+  read 1600/3140, failed 0, 861s
+  read 1664/3140, failed 0, 895s
+  read 1728/3140, failed 0, 936s
+  read 1792/3140, failed 0, 972s
+  read 1856/3140, failed 0, 1008s
+  read 1920/3140, failed 0, 1043s
+  read 1984/3140, failed 0, 1078s
+  read 2048/3140, failed 0, 1098s
+  read 2112/3140, failed 0, 1133s
+  read 2176/3140, failed 0, 1168s
+  read 2240/3140, failed 0, 1204s
+  read 2304/3140, failed 0, 1240s
+  read 2368/3140, failed 0, 1275s
+  read 2432/3140, failed 0, 1310s
+  read 2496/3140, failed 0, 1345s
+  read 2560/3140, failed 0, 1381s
+  read 2624/3140, failed 0, 1418s
+  read 2688/3140, failed 0, 1441s
+  read 2752/3140, failed 0, 1491s
+  read 2816/3140, failed 0, 1518s
+  read 2880/3140, failed 0, 1553s
+  read 2944/3140, failed 0, 1578s
+  read 3008/3140, failed 0, 1598s
+  read 3072/3140, failed 0, 1633s
+  read 3136/3140, failed 0, 1655s
+  read 3140/3140, failed 0, 1655s
+snapshots: 824 artifacts, 586898 rows, 29958 markets, 2026-11-27 to 2026-12-09 (11.52 days)
+tape: 29958 markets read, 28527 settled
+
+sports 3-24h 3-10c
+   markets joined 8550, filled 4275 (50%), unresolved skipped 889
+   OUR FILLS: 21291 ct, P&L $-22.39, -0.11c/ct [-0.91, +0.91], lost 1316 ct on 264 markets vs 1299.3 implied, ratio 1.01
+   adjusted for 4 cells tried (98.75%): [-1.13, +1.22]
+   per day: $-1.94 at lot 5, 1848 ct/day, avg capital locked $473.11
+   halves by close day (split 2026-12-03): +0.08c on 111 lost markets, then -0.24c on 153; days 13
+   TAPE (all makers, same markets): 75655068 ct, +1.16c/ct [+0.12, +2.21]
+
+  3-12h 3-5c
+   markets joined 5565, filled 2259 (41%), unresolved skipped 549
+   OUR FILLS: 11241 ct, P&L $-44.11, -0.39c/ct [-1.13, +0.59], lost 498 ct on 101 markets vs 456.7 implied, ratio 1.09
+   adjusted for 4 cells tried (98.75%): [-1.32, +0.87]
+   per day: $-3.83 at lot 5, 975 ct/day, avg capital locked $152.56
+   halves by close day (split 2026-12-03): -0.10c on 40 lost markets, then -0.60c on 61; days 13
+   TAPE (all makers, same markets): 30016124 ct, -1.03c/ct [-4.76, +1.82]
+
+  3-12h 6-10c
+   markets joined 4632, filled 2276 (49%), unresolved skipped 398
+   OUR FILLS: 11321 ct, P&L $+47.71, +0.42c/ct [-0.80, +1.82], lost 830 ct on 166 markets vs 880.2 implied, ratio 0.94
+   adjusted for 4 cells tried (98.75%): [-1.21, +2.24]
+   per day: $+4.14 at lot 5, 982 ct/day, avg capital locked $163.83
+   halves by close day (split 2026-12-03): +0.29c on 77 lost markets, then +0.53c on 89; days 13
+   TAPE (all makers, same markets): 35818769 ct, +2.91c/ct [+0.66, +4.84]
+
+  12-24h 3-10c
+   markets joined 6002, filled 801 (13%), unresolved skipped 812
+   OUR FILLS: 3939 ct, P&L $+60.04, +1.52c/ct [+0.04, +3.43], lost 190 ct on 38 markets vs 252.0 implied, ratio 0.75
+   adjusted for 4 cells tried (98.75%): [-0.41, +4.06]
+   per day: $+5.21 at lot 5, 342 ct/day, avg capital locked $217.75
+   halves by close day (split 2026-12-04): +2.72c on 13 lost markets, then +0.58c on 25; days 12
+   TAPE (all makers, same markets): 5185268 ct, -0.83c/ct [-6.98, +3.82]
+
+temp 11-20c
+   markets joined 821, filled 479 (58%), unresolved skipped 3
+   OUR FILLS: 2387 ct, P&L $-81.41, -3.41c/ct [-5.23, -1.58], lost 445 ct on 89 markets vs 363.6 implied, ratio 1.22
+   adjusted for 4 cells tried (98.75%): [-5.61, -1.09]
+   per day: $-7.06 at lot 5, 207 ct/day, avg capital locked $4.05
+   halves by close day (split 2026-12-03): -4.48c on 42 lost markets, then -2.54c on 47; days 13
+   TAPE (all makers, same markets): 411614 ct, +1.08c/ct [-2.24, +3.78]
+
+  lead <6h
+   markets joined 821, filled 479 (58%), unresolved skipped 3
+   OUR FILLS: 2387 ct, P&L $-81.41, -3.41c/ct [-5.23, -1.58], lost 445 ct on 89 markets vs 363.6 implied, ratio 1.22
+   adjusted for 4 cells tried (98.75%): [-5.61, -1.09]
+   per day: $-7.06 at lot 5, 207 ct/day, avg capital locked $4.05
+   halves by close day (split 2026-12-03): -4.48c on 42 lost markets, then -2.54c on 47; days 13
+   TAPE (all makers, same markets): 411614 ct, +1.08c/ct [-2.24, +3.78]
+
+  lead 6-26h
+   markets joined 0, filled 0 (0%), unresolved skipped 0
+
+commodity 40-90m 2-25c
+   markets joined 0, filled 0 (0%), unresolved skipped 0
+
+  2-10c
+   markets joined 0, filled 0 (0%), unresolved skipped 0
+
+  11-25c
+   markets joined 0, filled 0 (0%), unresolved skipped 0
+

@@ -1,0 +1,173 @@
+tape: 29825 markets, 11074 already read, 18751 to read
+  KXPGATOUR: fee_type quadratic_with_maker_fees
+  KXUFCMOV: fee_type quadratic
+  read 64/18751, failed 0, 39s
+  read 128/18751, failed 0, 82s
+  read 192/18751, failed 0, 107s
+  read 256/18751, failed 0, 144s
+  read 320/18751, failed 0, 172s
+  read 384/18751, failed 0, 208s
+  read 448/18751, failed 0, 244s
+  read 512/18751, failed 0, 280s
+  read 576/18751, failed 0, 317s
+  read 640/18751, failed 0, 353s
+  read 704/18751, failed 0, 388s
+  read 768/18751, failed 0, 423s
+  read 832/18751, failed 0, 458s
+  read 896/18751, failed 0, 540s
+  read 960/18751, failed 0, 589s
+  read 1024/18751, failed 0, 627s
+  read 1088/18751, failed 0, 663s
+  read 1152/18751, failed 0, 702s
+  read 1216/18751, failed 0, 740s
+  read 1280/18751, failed 0, 765s
+  read 1344/18751, failed 0, 802s
+  read 1408/18751, failed 0, 838s
+  read 1472/18751, failed 0, 873s
+  read 1536/18751, failed 0, 909s
+  read 1600/18751, failed 0, 926s
+  read 1664/18751, failed 0, 951s
+  read 1728/18751, failed 0, 987s
+  read 1792/18751, failed 0, 1023s
+  read 1856/18751, failed 0, 1058s
+  read 1920/18751, failed 0, 1093s
+  read 1984/18751, failed 0, 1129s
+  read 2048/18751, failed 0, 1166s
+  read 2112/18751, failed 0, 1202s
+  read 2176/18751, failed 0, 1237s
+  read 2240/18751, failed 0, 1282s
+  read 2304/18751, failed 0, 1322s
+  read 2368/18751, failed 0, 1371s
+  read 2432/18751, failed 0, 1406s
+  read 2496/18751, failed 0, 1435s
+  read 2560/18751, failed 0, 1479s
+  read 2624/18751, failed 0, 1514s
+  read 2688/18751, failed 0, 1537s
+  read 2752/18751, failed 0, 1573s
+  read 2816/18751, failed 0, 1598s
+  read 2880/18751, failed 0, 1634s
+  read 2944/18751, failed 0, 1675s
+  read 3008/18751, failed 0, 1714s
+  read 3072/18751, failed 0, 1751s
+  read 3136/18751, failed 0, 1789s
+  read 3200/18751, failed 0, 1824s
+  read 3264/18751, failed 0, 1866s
+  read 3328/18751, failed 0, 1902s
+  read 3392/18751, failed 0, 1925s
+  read 3456/18751, failed 0, 1960s
+  read 3520/18751, failed 0, 1995s
+  read 3584/18751, failed 0, 2031s
+  read 3648/18751, failed 0, 2066s
+  read 3712/18751, failed 0, 2087s
+  read 3776/18751, failed 0, 2122s
+  read 3840/18751, failed 0, 2143s
+  read 3904/18751, failed 0, 2179s
+  read 3968/18751, failed 0, 2214s
+  read 4032/18751, failed 0, 2234s
+  read 4096/18751, failed 0, 2269s
+  read 4160/18751, failed 0, 2291s
+  read 4224/18751, failed 0, 2326s
+  read 4288/18751, failed 0, 2346s
+  read 4352/18751, failed 0, 2386s
+  read 4416/18751, failed 0, 2421s
+  read 4480/18751, failed 0, 2457s
+  read 4544/18751, failed 0, 2494s
+  read 4608/18751, failed 0, 2531s
+  read 4672/18751, failed 0, 2568s
+  read 4736/18751, failed 0, 2606s
+  read 4800/18751, failed 0, 2646s
+  read 4864/18751, failed 0, 2683s
+  read 4928/18751, failed 0, 2718s
+  read 4992/18751, failed 0, 2754s
+  read 5056/18751, failed 0, 2797s
+  read 5120/18751, failed 0, 2834s
+  read 5184/18751, failed 0, 2869s
+  read 5248/18751, failed 0, 2892s
+  read 5312/18751, failed 0, 2930s
+  read 5376/18751, failed 0, 2968s
+  read 5440/18751, failed 0, 3003s
+  read 5504/18751, failed 0, 3039s
+  read 5568/18751, failed 0, 3078s
+  read 5632/18751, failed 0, 3120s
+  read 5696/18751, failed 0, 3158s
+  read 5760/18751, failed 0, 3193s
+  read 5824/18751, failed 0, 3229s
+  read 5888/18751, failed 0, 3266s
+  read 5952/18751, failed 0, 3303s
+  read 6016/18751, failed 0, 3342s
+  read 6080/18751, failed 0, 3371s
+  read 6144/18751, failed 0, 3408s
+  read 6208/18751, failed 0, 3428s
+  read 6272/18751, failed 0, 3464s
+  read 6336/18751, failed 0, 3485s
+  read 6400/18751, failed 0, 3511s
+  read 6464/18751, failed 0, 3533s
+  read 6528/18751, failed 0, 3552s
+  read 6592/18751, failed 0, 3589s
+  read 6656/18751, failed 0, 3626s
+  read 6720/18751, failed 0, 3649s
+  read 6784/18751, failed 0, 3686s
+  read 6848/18751, failed 0, 3730s
+  read 6912/18751, failed 0, 3767s
+  read 6976/18751, failed 0, 3811s
+  read 7040/18751, failed 0, 3846s
+  read 7104/18751, failed 0, 3882s
+  read 7168/18751, failed 0, 3918s
+  read 7232/18751, failed 0, 3954s
+  read 7296/18751, failed 0, 3983s
+  read 7360/18751, failed 0, 4024s
+  read 7424/18751, failed 0, 4059s
+  read 7488/18751, failed 0, 4095s
+  read 7552/18751, failed 0, 4132s
+  read 7616/18751, failed 0, 4171s
+  read 7680/18751, failed 0, 4196s
+  read 7744/18751, failed 0, 4215s
+tape: budget spent, 11007 markets left for the next run
+snapshots: 816 artifacts, 585289 rows, 29825 markets, 2026-11-27 to 2026-12-09 (11.41 days)
+tape: 18818 markets read, 17685 settled
+
+sports 3-24h 3-10c
+   markets joined 5415, filled 2730 (50%), unresolved skipped 4022
+   OUR FILLS: 13621 ct, P&L $+20.25, +0.15c/ct [-0.64, +1.24], lost 821 ct on 165 markets vs 844.6 implied, ratio 0.97
+   per day: $+1.77 at lot 5, 1194 ct/day, avg capital locked $293.07
+   halves by close day (split 2026-12-02): +0.22c on 93 lost markets, then +0.05c on 72; days 10
+   TAPE (all makers, same markets): 57367373 ct, +1.57c/ct [+0.49, +2.84]
+
+  3-12h 3-5c
+   markets joined 3520, filled 1434 (41%), unresolved skipped 2588
+   OUR FILLS: 7144 ct, P&L $-3.28, -0.05c/ct [-0.99, +1.26], lost 291 ct on 59 markets vs 289.2 implied, ratio 1.01
+   per day: $-0.29 at lot 5, 626 ct/day, avg capital locked $90.76
+   halves by close day (split 2026-12-02): +0.38c on 31 lost markets, then -0.63c on 28; days 10
+   TAPE (all makers, same markets): 22855210 ct, -0.04c/ct [-4.42, +2.40]
+
+  3-12h 6-10c
+   markets joined 2954, filled 1524 (52%), unresolved skipped 2069
+   OUR FILLS: 7591 ct, P&L $+40.98, +0.54c/ct [-0.95, +2.04], lost 550 ct on 110 markets vs 592.5 implied, ratio 0.93
+   per day: $+3.59 at lot 5, 665 ct/day, avg capital locked $101.99
+   halves by close day (split 2026-12-02): +0.00c on 67 lost markets, then +1.24c on 43; days 10
+   TAPE (all makers, same markets): 26131631 ct, +3.09c/ct [+1.38, +4.90]
+
+  12-24h 3-10c
+   markets joined 3575, filled 534 (15%), unresolved skipped 3238
+   OUR FILLS: 2630 ct, P&L $+53.91, +2.05c/ct [+0.74, +3.88], lost 115 ct on 23 markets vs 170.1 implied, ratio 0.68
+   per day: $+4.72 at lot 5, 230 ct/day, avg capital locked $148.53
+   halves by close day (split 2026-12-02): +2.05c on 12 lost markets, then +2.05c on 11; days 9
+   TAPE (all makers, same markets): 4137025 ct, -1.91c/ct [-9.91, +3.66]
+
+temp 11-20c
+   markets joined 531, filled 302 (57%), unresolved skipped 286
+   OUR FILLS: 1506 ct, P&L $-56.33, -3.74c/ct [-5.63, -1.53], lost 285 ct on 57 markets vs 228.7 implied, ratio 1.25
+   per day: $-4.94 at lot 5, 132 ct/day, avg capital locked $2.43
+   halves by close day (split 2026-12-01): -5.13c on 26 lost markets, then -2.73c on 31; days 9
+   TAPE (all makers, same markets): 224823 ct, -0.56c/ct [-4.17, +3.81]
+
+  lead <6h
+   markets joined 531, filled 302 (57%), unresolved skipped 286
+   OUR FILLS: 1506 ct, P&L $-56.33, -3.74c/ct [-5.63, -1.53], lost 285 ct on 57 markets vs 228.7 implied, ratio 1.25
+   per day: $-4.94 at lot 5, 132 ct/day, avg capital locked $2.43
+   halves by close day (split 2026-12-01): -5.13c on 26 lost markets, then -2.73c on 31; days 9
+   TAPE (all makers, same markets): 224823 ct, -0.56c/ct [-4.17, +3.81]
+
+  lead 6-26h
+   markets joined 0, filled 0 (0%), unresolved skipped 0
+

@@ -43,3 +43,14 @@ class TestCommodityGroup(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestAdjustedIntervalIsWider(unittest.TestCase):
+    def test_bonferroni_interval_contains_the_95_one(self):
+        import score_fills as sf
+        rows = [(f"2026-12-{d:02d}", (d % 5 - 2) * 0.01, 5.0) for d in range(1, 14)]
+        ev, lo, hi = sf.boot(rows)
+        ev2, alo, ahi = sf.boot(rows, alpha=0.05 / sf.ADJ_CELLS)
+        self.assertEqual(ev, ev2)
+        self.assertLess(alo, lo)
+        self.assertGreater(ahi, hi)

@@ -301,8 +301,11 @@ def read_tape(db, by_ticker, budget_s, log=print):
 
 # ------------------------------------------------------------------ scoring
 
-def boot(rows, draws=2000, seed=20261201):
-    """Per-contract EV and a 95% interval bootstrapped by DAY. rows: (day, pnl, contracts)."""
+ADJ_CELLS = 4
+
+
+def boot(rows, draws=2000, seed=20261201, alpha=0.05):
+    """Per-contract EV and a (1-alpha) interval bootstrapped by DAY. rows: (day, pnl, contracts)."""
     days = {}
     for d, pnl, n in rows:
         a = days.setdefault(d, [0.0, 0.0])
@@ -326,7 +329,7 @@ def boot(rows, draws=2000, seed=20261201):
         if n > 0:
             xs.append(p / n)
     xs.sort()
-    return ev, xs[int(0.025 * len(xs))], xs[int(0.975 * len(xs)) - 1]
+    return ev, xs[int(alpha / 2 * len(xs))], xs[int((1 - alpha / 2) * len(xs)) - 1]
 
 
 def day_of(ts):
@@ -396,6 +399,9 @@ def score(by_ticker, db, n_files, log=print):
             implied = sum(f[4] for f in fills)
             pnl = sum(f[1] for f in fills)
             ev, lo, hi = boot([(f[0], f[1], f[2]) for f in fills])
+            # Multiple-testing correction: the sports test reads four cells (all, 3-12h 3-5c,
+            # 3-12h 6-10c, 12-24h), so Bonferroni puts each at alpha 0.05 / 4.
+            _, alo, ahi = boot([(f[0], f[1], f[2]) for f in fills], alpha=0.05 / ADJ_CELLS)
             tev, tlo, thi = boot(tape)
             t_ct = sum(x[2] for x in tape)
             log(f"{cname}")
@@ -406,6 +412,9 @@ def score(by_ticker, db, n_files, log=print):
                 log(f"   OUR FILLS: {n_ct:.0f} ct, P&L ${pnl:+.2f}, {ev * 100:+.2f}c/ct {ci}, "
                     f"lost {lost_ct:.0f} ct on {sum(f[5] for f in fills)} markets vs {implied:.1f} implied, "
                     f"ratio {(lost_ct / implied) if implied else float('nan'):.2f}")
+                if alo is not None:
+                    log(f"   adjusted for {ADJ_CELLS} cells tried ({100 - 5 / ADJ_CELLS:.2f}%): "
+                        f"[{alo * 100:+.2f}, {ahi * 100:+.2f}]")
                 if span_days > 0:
                     log(f"   per day: ${pnl / span_days:+.2f} at lot {LOT}, "
                         f"{n_ct / span_days:.0f} ct/day, avg capital locked ${capital / (span_days * 24):.2f}")

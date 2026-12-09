@@ -63,6 +63,15 @@ GROUPS = {
     "sports": (SPORTS, 26.0, 0.12),
     "temp": (TEMP, 26.0, 0.40),
 }
+# Recorded by its own chain (commodity-recorder.yml), never by the sports/temp chain, so adding it
+# changes nothing the 2026-11-27..12-09 sports and temperature test recorded. It is the input to
+# idea #39, the commodity book's queue filter: the app's live commodity book read a loss ratio of
+# 1.12 against a 0.26 backtest, and the question is whether resting only where the queue ahead is
+# short avoids the fills that carry the losses. The app repo's own collector recorded nothing
+# usable (about one run a day, all outside the two daily close windows), so it is recorded here.
+# Commodity ranges close in two clusters a day; the lead window is 2 h and the shipped book quotes
+# at 40-90 min, cheap side 0.02-0.25, so the band recorded is a little wider than that.
+ALL_GROUPS = {**GROUPS, "commodity": (tuple(B.SERIES), 2.0, 0.30)}
 DEPTH_MAX = 80   # ladders per cycle, nearest to close first (4 batch calls of 20)
 
 SCHEMA = """
@@ -202,7 +211,7 @@ def cycle(db: sqlite3.Connection, groups=GROUPS, depth_max: int = DEPTH_MAX,
     return totals
 
 
-def check(db: sqlite3.Connection, groups=GROUPS, log=print) -> list[str]:
+def check(db: sqlite3.Connection, groups=GROUPS, log=print, allow_empty: bool = False) -> list[str]:
     """Read back the newest cycle and return every broken invariant (empty list = clean).
 
     Prints the source checks a scorer would otherwise have to trust blind: how many markets the
@@ -214,6 +223,9 @@ def check(db: sqlite3.Connection, groups=GROUPS, log=print) -> list[str]:
     row = db.execute("SELECT MAX(snapshot_ts) FROM snap").fetchone()
     ts = row[0] if row else None
     if ts is None:
+        if allow_empty:
+            log("  check: nothing recorded this run (no market in the window), nothing to check")
+            return []
         return ["no snapshot recorded"]
     for grp, (_, max_lead_h, cheap_max) in groups.items():
         rs = db.execute("SELECT ticker, lead_s, close_ts, exp_ts, yes_bid, yes_ask FROM snap "
@@ -263,6 +275,15 @@ def export(db: sqlite3.Connection, out_dir: str) -> None:
         print(f"  {path}  {n} rows", flush=True)
 
 
+def pick_groups(spec: str) -> dict:
+    """The groups named in a comma list; an unknown name is an error, never silently dropped."""
+    names = [n.strip() for n in spec.split(",") if n.strip()]
+    unknown = [n for n in names if n not in ALL_GROUPS]
+    if unknown or not names:
+        raise SystemExit(f"unknown or empty --groups {unknown or spec!r}; known: {','.join(ALL_GROUPS)}")
+    return {n: ALL_GROUPS[n] for n in names}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -271,10 +292,15 @@ def main() -> int:
     ap.add_argument("--depth-max", type=int, default=DEPTH_MAX)
     ap.add_argument("--check", action="store_true",
                     help="read back the newest cycle, print the source checks, fail on a broken invariant")
+    ap.add_argument("--groups", default=",".join(GROUPS),
+                    help=f"comma list of groups to record, from {','.join(ALL_GROUPS)}")
+    ap.add_argument("--allow-empty", action="store_true",
+                    help="with --check: a run that recorded nothing is not a failure")
     a = ap.parse_args()
+    groups = pick_groups(a.groups)
     db = open_db(a.db)
     if a.check:
-        bad = check(db)
+        bad = check(db, groups=groups, allow_empty=a.allow_empty)
         for b in bad[:20]:
             print(f"  ! {b}", flush=True)
         return 1 if bad else 0
@@ -282,7 +308,7 @@ def main() -> int:
         export(db, a.export)
         return 0
     print(f"fill_recorder: one cycle -> {a.db}", flush=True)
-    cycle(db, depth_max=a.depth_max, log=lambda s: print(s, flush=True))
+    cycle(db, groups=groups, depth_max=a.depth_max, log=lambda s: print(s, flush=True))
     return 0
 
 

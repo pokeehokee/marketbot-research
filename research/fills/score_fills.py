@@ -62,6 +62,8 @@ H = 3600
 STRATEGIES = {
     "sports 3-24h 3-10c": ("sports", (0.03, 0.10), (3 * H, 24 * H)),
     "temp 11-20c": ("temp", (0.11, 0.20), (0, 26 * H)),
+    # idea #39: the app's commodity longshot as shipped (cheap side 0.02-0.25, 40-90 min to close)
+    "commodity 40-90m 2-25c": ("commodity", (0.02, 0.25), (40 * 60, 90 * 60)),
 }
 # Sub-cells reported inside each strategy, matching the screen's own cells.
 SUBCELLS = {
@@ -70,6 +72,8 @@ SUBCELLS = {
                            ("12-24h 3-10c", (0.03, 0.10), (12 * H, 24 * H))],
     "temp 11-20c": [("lead <6h", (0.11, 0.20), (0, 6 * H)),
                     ("lead 6-26h", (0.11, 0.20), (6 * H, 26 * H))],
+    "commodity 40-90m 2-25c": [("2-10c", (0.02, 0.10), (40 * 60, 90 * 60)),
+                               ("11-25c", (0.11, 0.25), (40 * 60, 90 * 60))],
 }
 MAX_WINDOW = 45 * 60   # a gap between snapshots longer than this does not extend the order
 EPS = 1e-6

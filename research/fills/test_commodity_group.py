@@ -1,0 +1,45 @@
+"""The commodity group is opt-in: the sports/temp chain must record exactly what it always did."""
+import os
+import sqlite3
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fill_recorder as R  # noqa: E402
+import score_fills as S  # noqa: E402
+
+
+class TestCommodityGroup(unittest.TestCase):
+    def test_default_groups_unchanged(self):
+        self.assertEqual(set(R.GROUPS), {"sports", "temp"})
+        self.assertEqual(R.pick_groups(",".join(R.GROUPS)), R.GROUPS)
+
+    def test_commodity_is_all_twelve_series(self):
+        series, lead_h, cheap_max = R.ALL_GROUPS["commodity"]
+        self.assertEqual(len(series), 12)
+        self.assertIn("KXWTI", series)
+        self.assertGreaterEqual(cheap_max, 0.25)   # wider than the cell it tests
+        self.assertGreaterEqual(lead_h * 3600, 90 * 60)
+
+    def test_unknown_group_refused(self):
+        with self.assertRaises(SystemExit):
+            R.pick_groups("sports,comodity")
+        with self.assertRaises(SystemExit):
+            R.pick_groups("")
+
+    def test_empty_run_fails_unless_allowed(self):
+        db = sqlite3.connect(":memory:")
+        db.executescript(R.SCHEMA)
+        g = R.pick_groups("commodity")
+        self.assertEqual(R.check(db, groups=g, log=lambda s: None), ["no snapshot recorded"])
+        self.assertEqual(R.check(db, groups=g, log=lambda s: None, allow_empty=True), [])
+
+    def test_scorer_cell_matches_the_shipped_book(self):
+        grp, band, lead = S.STRATEGIES["commodity 40-90m 2-25c"]
+        self.assertEqual((grp, band, lead), ("commodity", (0.02, 0.25), (2400, 5400)))
+        _, rb, _ = R.ALL_GROUPS["commodity"]
+        self.assertIsNotNone(rb)
+
+
+if __name__ == "__main__":
+    unittest.main()

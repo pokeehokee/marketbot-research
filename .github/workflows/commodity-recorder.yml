@@ -1,0 +1,88 @@
+name: Commodity order-book recorder (queue filter, idea 39)
+
+# The input to idea #39: rest the commodity longshot only where the queue ahead is short. The
+# app repo's own commodity collector fired about once a day, outside both daily close windows,
+# and recorded nothing usable, so the books are recorded here instead, with the fill recorder's
+# self-dispatching 20-minute chain. Read-only and unauthenticated (book_collector.get's
+# whitelist); no secret is referenced. A run with no market inside 2 h of its close records and
+# uploads nothing. Artifacts are named fill-books-commodity-* so fill-score.yml picks them up.
+# The chain ends itself after STOP_AFTER. To stop it sooner: commit research/fills/STOP_COMMODITY.
+on:
+  schedule:
+    - cron: "7-59/20 * * * *"   # off the hour marks, which GitHub drops first under load
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write     # only to dispatch the next run
+
+concurrency:
+  group: commodity-recorder
+  cancel-in-progress: false
+
+env:
+  STOP_AFTER: "2026-12-23"
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 23   # ~1 recording, the rest waiting for the next 20-minute slot
+    steps:
+      - name: Window
+        id: w
+        run: |
+          echo "start=$(date -u +%s)" >> "$GITHUB_OUTPUT"
+          if [ "$(date -u +%F)" \> "$STOP_AFTER" ]; then echo "past $STOP_AFTER"; echo "done=1" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/checkout@v4
+        if: steps.w.outputs.done != '1'
+
+      - name: Tests first (a broken recorder must not record)
+        if: steps.w.outputs.done != '1'
+        run: |
+          python3 -I -m unittest discover -s research/fills -p 'test_*.py'
+          python3 -I -m unittest discover -s research/commodity -p 'test_*.py'
+
+      - name: One snapshot
+        if: steps.w.outputs.done != '1'
+        run: timeout 600 python3 -I research/fills/fill_recorder.py --db fill_books.db --groups commodity
+
+      - name: Source checks on what was just recorded
+        if: steps.w.outputs.done != '1'
+        run: |
+          set -o pipefail
+          python3 -I research/fills/fill_recorder.py --db fill_books.db --groups commodity --check --allow-empty | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Rows recorded
+        id: rows
+        if: always() && steps.w.outputs.done != '1'
+        run: |
+          n=$(python3 -I -c "import sqlite3; print(sqlite3.connect('fill_books.db').execute('SELECT COUNT(*) FROM snap').fetchone()[0])" 2>/dev/null || echo 0)
+          echo "rows: $n"; echo "n=$n" >> "$GITHUB_OUTPUT"
+
+      - name: Export
+        if: always() && steps.w.outputs.done != '1' && steps.rows.outputs.n != '0'
+        run: python3 -I research/fills/fill_recorder.py --db fill_books.db --export exported
+
+      - name: Upload
+        if: always() && steps.w.outputs.done != '1' && steps.rows.outputs.n != '0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fill-books-commodity-${{ github.run_id }}
+          path: exported/
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Dispatch the next run
+        if: always() && steps.w.outputs.done != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -e research/fills/STOP_COMMODITY ]; then echo "STOP present: chain ends here"; exit 0; fi
+          wait=$(( 1200 - ($(date -u +%s) - ${{ steps.w.outputs.start }}) ))
+          if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
+          for i in 1 2 3 4; do
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/commodity-recorder.yml/dispatches" -f ref=main && exit 0
+            sleep 15
+          done
+          echo "could not dispatch the next run"; exit 1

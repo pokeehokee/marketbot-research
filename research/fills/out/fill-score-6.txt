@@ -1,0 +1,168 @@
+tape: 31520 markets, 28527 already read, 2993 to read
+  KXBRENTD: fee_type quadratic
+  KXCOPPERD: fee_type quadratic
+  KXGOLDD: fee_type quadratic
+  KXNATGASD: fee_type quadratic
+  KXSILVERD: fee_type quadratic
+  KXWTI: fee_type quadratic
+  read 64/2993, failed 0, 35s
+  read 128/2993, failed 0, 58s
+  read 192/2993, failed 0, 139s
+  read 256/2993, failed 0, 190s
+  read 320/2993, failed 0, 224s
+  read 384/2993, failed 0, 259s
+  read 448/2993, failed 0, 281s
+  read 512/2993, failed 0, 299s
+  read 576/2993, failed 0, 334s
+  read 640/2993, failed 0, 369s
+  read 704/2993, failed 0, 388s
+  read 768/2993, failed 0, 424s
+  read 832/2993, failed 0, 459s
+  read 896/2993, failed 0, 494s
+  read 960/2993, failed 0, 530s
+  read 1024/2993, failed 0, 574s
+  read 1088/2993, failed 0, 594s
+  read 1152/2993, failed 0, 629s
+  read 1216/2993, failed 0, 665s
+  read 1280/2993, failed 0, 700s
+  read 1344/2993, failed 0, 738s
+  read 1408/2993, failed 0, 798s
+  read 1472/2993, failed 0, 863s
+  read 1536/2993, failed 0, 898s
+  read 1600/2993, failed 0, 933s
+  read 1664/2993, failed 0, 956s
+  read 1728/2993, failed 0, 992s
+  read 1792/2993, failed 0, 1028s
+  read 1856/2993, failed 0, 1064s
+  read 1920/2993, failed 0, 1100s
+  read 1984/2993, failed 0, 1120s
+  read 2048/2993, failed 0, 1160s
+  read 2112/2993, failed 0, 1197s
+  read 2176/2993, failed 0, 1219s
+  read 2240/2993, failed 0, 1255s
+  read 2304/2993, failed 0, 1291s
+  read 2368/2993, failed 0, 1327s
+  read 2432/2993, failed 0, 1363s
+  read 2496/2993, failed 0, 1398s
+  read 2560/2993, failed 0, 1434s
+  read 2624/2993, failed 0, 1454s
+  read 2688/2993, failed 0, 1490s
+  read 2752/2993, failed 0, 1524s
+  read 2816/2993, failed 0, 1547s
+  read 2880/2993, failed 0, 1571s
+  read 2944/2993, failed 0, 1593s
+  read 2993/2993, failed 0, 1612s
+snapshots: 887 artifacts, 604406 rows, 31520 markets, 2026-11-27 to 2026-12-10 (12.99 days)
+tape: 31520 markets read, 31140 settled
+
+sports 3-24h 3-10c
+   markets joined 9377, filled 4680 (50%), unresolved skipped 239
+   OUR FILLS: 23299 ct, P&L $-64.75, -0.28c/ct [-1.07, +0.72], lost 1476 ct on 296 markets vs 1417.1 implied, ratio 1.04
+   adjusted for 4 cells tried (98.75%): [-1.21, +0.97]
+   per day: $-4.99 at lot 5, 1794 ct/day, avg capital locked $472.97
+   GAP: tape per contract +1.16c; tape one-weight-per-market +0.79c on 7052 markets
+   GAP: tape on the markets WE filled +0.98c per contract, +0.34c one-weight-per-market (4661 markets)
+   GAP: our fills in quiet markets (tape volume vs median 819 ct): -0.72c/ct on 1688 markets
+   GAP: our fills in busy markets (tape volume vs median 819 ct): -0.03c/ct on 2992 markets
+   halves by close day (split 2026-12-04): -0.10c on 148 lost markets, then -0.46c on 148; days 15
+   TAPE (all makers, same markets): 79001604 ct, +1.16c/ct [+0.21, +2.17]
+
+  3-12h 3-5c
+   markets joined 6088, filled 2472 (41%), unresolved skipped 144
+   OUR FILLS: 12305 ct, P&L $-71.78, -0.58c/ct [-1.39, +0.40], lost 568 ct on 115 markets vs 499.1 implied, ratio 1.14
+   adjusted for 4 cells tried (98.75%): [-1.56, +0.62]
+   per day: $-5.53 at lot 5, 947 ct/day, avg capital locked $154.75
+   GAP: tape per contract -1.02c; tape one-weight-per-market +0.38c on 4245 markets
+   GAP: tape on the markets WE filled -1.42c per contract, -0.41c one-weight-per-market (2443 markets)
+   GAP: our fills in quiet markets (tape volume vs median 572 ct): -1.10c/ct on 935 markets
+   GAP: our fills in busy markets (tape volume vs median 572 ct): -0.27c/ct on 1537 markets
+   halves by close day (split 2026-12-04): -0.38c on 57 lost markets, then -0.80c on 58; days 15
+   TAPE (all makers, same markets): 31301534 ct, -1.02c/ct [-4.65, +1.69]
+
+  3-12h 6-10c
+   markets joined 5020, filled 2456 (49%), unresolved skipped 109
+   OUR FILLS: 12201 ct, P&L $+32.70, +0.27c/ct [-0.86, +1.59], lost 912 ct on 183 markets vs 947.2 implied, ratio 0.96
+   adjusted for 4 cells tried (98.75%): [-1.18, +1.88]
+   per day: $+2.52 at lot 5, 939 ct/day, avg capital locked $161.97
+   GAP: tape per contract +2.89c; tape one-weight-per-market +1.57c on 3915 markets
+   GAP: tape on the markets WE filled +2.83c per contract, +1.17c one-weight-per-market (2437 markets)
+   GAP: our fills in quiet markets (tape volume vs median 808 ct): +0.10c/ct on 863 markets
+   GAP: our fills in busy markets (tape volume vs median 808 ct): +0.36c/ct on 1593 markets
+   halves by close day (split 2026-12-04): +0.17c on 100 lost markets, then +0.38c on 83; days 14
+   TAPE (all makers, same markets): 37517164 ct, +2.89c/ct [+0.64, +4.79]
+
+  12-24h 3-10c
+   markets joined 6767, filled 899 (13%), unresolved skipped 207
+   OUR FILLS: 4417 ct, P&L $+52.37, +1.19c/ct [-0.07, +2.78], lost 230 ct on 46 markets vs 284.4 implied, ratio 0.81
+   adjusted for 4 cells tried (98.75%): [-0.36, +3.36]
+   per day: $+4.03 at lot 5, 340 ct/day, avg capital locked $215.73
+   GAP: tape per contract -0.74c; tape one-weight-per-market +0.80c on 2248 markets
+   GAP: tape on the markets WE filled -0.78c per contract, +1.51c one-weight-per-market (895 markets)
+   GAP: our fills in quiet markets (tape volume vs median 166 ct): +3.18c/ct on 290 markets
+   GAP: our fills in busy markets (tape volume vs median 166 ct): +0.28c/ct on 609 markets
+   halves by close day (split 2026-12-05): +1.52c on 24 lost markets, then +0.77c on 22; days 14
+   TAPE (all makers, same markets): 5312987 ct, -0.74c/ct [-6.93, +3.97]
+
+temp 11-20c
+   markets joined 873, filled 519 (59%), unresolved skipped 0
+   OUR FILLS: 2587 ct, P&L $-81.71, -3.16c/ct [-4.54, -1.58], lost 475 ct on 95 markets vs 393.3 implied, ratio 1.21
+   adjusted for 4 cells tried (98.75%): [-5.02, -1.10]
+   per day: $-6.29 at lot 5, 199 ct/day, avg capital locked $3.82
+   GAP: tape per contract +1.35c; tape one-weight-per-market +0.36c on 690 markets
+   GAP: tape on the markets WE filled -0.04c per contract, -2.36c one-weight-per-market (518 markets)
+   GAP: our fills in quiet markets (tape volume vs median 347 ct): -1.96c/ct on 219 markets
+   GAP: our fills in busy markets (tape volume vs median 347 ct): -4.03c/ct on 300 markets
+   halves by close day (split 2026-12-04): -3.74c on 48 lost markets, then -2.59c on 47; days 14
+   TAPE (all makers, same markets): 458930 ct, +1.35c/ct [-1.53, +3.76]
+
+  lead <6h
+   markets joined 873, filled 519 (59%), unresolved skipped 0
+   OUR FILLS: 2587 ct, P&L $-81.71, -3.16c/ct [-4.54, -1.58], lost 475 ct on 95 markets vs 393.3 implied, ratio 1.21
+   adjusted for 4 cells tried (98.75%): [-5.02, -1.10]
+   per day: $-6.29 at lot 5, 199 ct/day, avg capital locked $3.82
+   GAP: tape per contract +1.35c; tape one-weight-per-market +0.36c on 690 markets
+   GAP: tape on the markets WE filled -0.04c per contract, -2.36c one-weight-per-market (518 markets)
+   GAP: our fills in quiet markets (tape volume vs median 347 ct): -1.96c/ct on 219 markets
+   GAP: our fills in busy markets (tape volume vs median 347 ct): -4.03c/ct on 300 markets
+   halves by close day (split 2026-12-04): -3.74c on 48 lost markets, then -2.59c on 47; days 14
+   TAPE (all makers, same markets): 458930 ct, +1.35c/ct [-1.53, +3.76]
+
+  lead 6-26h
+   markets joined 0, filled 0 (0%), unresolved skipped 0
+
+commodity 40-90m 2-25c
+   markets joined 294, filled 40 (14%), unresolved skipped 0
+   OUR FILLS: 200 ct, P&L $-3.50, -1.75c/ct [-9.62, +3.50], lost 20 ct on 4 markets vs 16.5 implied, ratio 1.21
+   adjusted for 4 cells tried (98.75%): [-9.62, +3.50]
+   per day: $-0.27 at lot 5, 15 ct/day, avg capital locked $0.69
+   GAP: tape per contract +3.27c; tape one-weight-per-market +0.91c on 64 markets
+   GAP: tape on the markets WE filled +4.14c per contract, -1.64c one-weight-per-market (40 markets)
+   GAP: our fills in quiet markets (tape volume vs median 840 ct): -7.33c/ct on 15 markets
+   GAP: our fills in busy markets (tape volume vs median 840 ct): +1.60c/ct on 25 markets
+   halves by close day (split 2026-12-10): +3.50c on 1 lost markets, then -9.62c on 3; days 2
+   TAPE (all makers, same markets): 113218 ct, +3.27c/ct [+0.30, +3.89]
+
+  2-10c
+   markets joined 204, filled 27 (13%), unresolved skipped 0
+   OUR FILLS: 135 ct, P&L $-4.85, -3.59c/ct [-6.70, -1.76], lost 10 ct on 2 markets vs 5.2 implied, ratio 1.94
+   adjusted for 4 cells tried (98.75%): [-6.70, -1.76]
+   per day: $-0.37 at lot 5, 10 ct/day, avg capital locked $0.48
+   GAP: tape per contract +0.46c; tape one-weight-per-market +1.05c on 45 markets
+   GAP: tape on the markets WE filled +0.00c per contract, -0.69c one-weight-per-market (25 markets)
+   GAP: our fills in quiet markets (tape volume vs median 332 ct): -14.36c/ct on 11 markets
+   GAP: our fills in busy markets (tape volume vs median 332 ct): +3.81c/ct on 16 markets
+   halves by close day (split 2026-12-10): -1.76c on 1 lost markets, then -6.70c on 1; days 2
+   TAPE (all makers, same markets): 47562 ct, +0.46c/ct [+0.09, +2.18]
+
+  11-25c
+   markets joined 102, filled 15 (15%), unresolved skipped 0
+   OUR FILLS: 75 ct, P&L $+2.30, +3.07c/ct [-8.50, +16.29], lost 10 ct on 2 markets vs 12.3 implied, ratio 0.81
+   adjusted for 4 cells tried (98.75%): [-8.50, +16.29]
+   per day: $+0.18 at lot 5, 6 ct/day, avg capital locked $0.23
+   GAP: tape per contract +9.58c; tape one-weight-per-market +6.68c on 23 markets
+   GAP: tape on the markets WE filled +10.06c per contract, +3.63c one-weight-per-market (15 markets)
+   GAP: our fills in quiet markets (tape volume vs median 1415 ct): -17.50c/ct on 6 markets
+   GAP: our fills in busy markets (tape volume vs median 1415 ct): +16.78c/ct on 9 markets
+   halves by close day (split 2026-12-10): +16.29c on 0 lost markets, then -8.50c on 2; days 2
+   TAPE (all makers, same markets): 39616 ct, +9.58c/ct [-1.03, +13.16]
+

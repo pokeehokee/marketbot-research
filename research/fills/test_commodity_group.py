@@ -54,3 +54,24 @@ class TestAdjustedIntervalIsWider(unittest.TestCase):
         self.assertEqual(ev, ev2)
         self.assertLess(alo, lo)
         self.assertGreater(ahi, hi)
+
+
+class TestGapAndReread(unittest.TestCase):
+    def test_gap_lines_weight_markets_equally(self):
+        import score_fills as sf
+        # one busy losing market, three quiet winning ones
+        mk = [("d1", -1000.0, 10000.0, False, 0, 0)] + [("d1", 0.5, 10.0, True, 0.2, 5.0)] * 3
+        lines = sf.gap_lines(mk)
+        self.assertIn("tape per contract -9.96c", lines[0])
+        self.assertIn("one-weight-per-market +1.25c", lines[0])
+
+    def test_unsettled_markets_are_read_again(self):
+        import score_fills as sf
+        db = sf.init_db(":memory:")
+        db.execute("INSERT INTO market VALUES('A','S',NULL,'closed',0,1)")
+        db.execute("INSERT INTO market VALUES('B','S','yes','settled',0,1)")
+        db.execute("INSERT INTO series VALUES('S','quadratic')")
+        logs = []
+        sf.read_tape(db, {"A": [{"series": "S", "ts": 0}], "B": [{"series": "S", "ts": 0}]},
+                     budget_s=-1, log=logs.append)
+        self.assertIn("1 already read, 1 to read", logs[0])

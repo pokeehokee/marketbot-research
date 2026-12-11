@@ -237,7 +237,9 @@ def init_db(path):
 
 def read_tape(db, by_ticker, budget_s, log=print):
     """Result and every trade from the first snapshot to the end, per market. Resumable."""
-    done = {t for (t,) in db.execute("SELECT ticker FROM market WHERE read_ok=1")}
+    # A market read before it settled has result NULL; read it again so the final score sees it.
+    done = {t for (t,) in db.execute(
+        "SELECT ticker FROM market WHERE read_ok=1 AND result IS NOT NULL")}
     todo = [t for t in by_ticker if t not in done]
     log(f"tape: {len(by_ticker)} markets, {len(done)} already read, {len(todo)} to read")
     for s in sorted({v[0]["series"] for v in by_ticker.values()}):
@@ -332,6 +334,38 @@ def boot(rows, draws=2000, seed=20261201, alpha=0.05):
     return ev, xs[int(alpha / 2 * len(xs))], xs[int((1 - alpha / 2) * len(xs)) - 1]
 
 
+def gap_lines(mk):
+    """Why OUR FILLS and TAPE differ. The tape is weighted by contracts, so a few busy markets
+    dominate it; our book takes one lot per market. These lines put both on the same footing."""
+    def per_ct(rows):
+        n = sum(r[2] for r in rows)
+        return (sum(r[1] for r in rows) / n * 100) if n else float("nan")
+
+    def mk_weighted(rows):
+        xs = [r[1] / r[2] for r in rows if r[2] > 0]
+        return (sum(xs) / len(xs) * 100) if xs else float("nan"), len(xs)
+
+    traded = [r for r in mk if r[2] > 0]
+    ours = [r for r in traded if r[3]]
+    lines = []
+    mw, n_mw = mk_weighted(traded)
+    lines.append(f"   GAP: tape per contract {per_ct(traded):+.2f}c; tape one-weight-per-market "
+                 f"{mw:+.2f}c on {n_mw} markets")
+    mw2, n2 = mk_weighted(ours)
+    lines.append(f"   GAP: tape on the markets WE filled {per_ct(ours):+.2f}c per contract, "
+                 f"{mw2:+.2f}c one-weight-per-market ({n2} markets)")
+    if traded:
+        vols = sorted(r[2] for r in traded)
+        med = vols[len(vols) // 2]
+        for lab, sel in (("quiet", lambda r: r[2] < med), ("busy", lambda r: r[2] >= med)):
+            sub = [r for r in mk if r[3] and sel(r)]
+            n = sum(r[5] for r in sub)
+            ev = (sum(r[4] for r in sub) / n * 100) if n else float("nan")
+            lines.append(f"   GAP: our fills in {lab} markets (tape volume vs median {med:.0f} ct): "
+                         f"{ev:+.2f}c/ct on {len(sub)} markets")
+    return lines
+
+
 def day_of(ts):
     return time.strftime("%Y-%m-%d", time.gmtime(ts))
 
@@ -354,6 +388,7 @@ def score(by_ticker, db, n_files, log=print):
             joined = filled_mk = unresolved = 0
             fills = []      # (day, pnl, contracts, lost_ct, implied_ct, lost_market)
             tape = []       # every cheap-side taker trade in the cell on these markets
+            mk = []         # per market: (day, tape pnl, tape ct, we filled?, our pnl, our ct)
             capital = 0.0
             for tk, snaps in by_ticker.items():
                 if snaps[0]["grp"] != grp:
@@ -373,6 +408,7 @@ def score(by_ticker, db, n_files, log=print):
                 # tape baseline: cheap-side taker buys in the band while the market was in the window
                 end_ts = min(t for t in (snaps[0]["close_ts"], snaps[0]["exp_ts"]) if t) if (
                     snaps[0]["close_ts"] or snaps[0]["exp_ts"]) else close
+                t_p = t_n = 0.0
                 for ts, side, price, count in trades:
                     if not (b[0] - EPS <= price <= b[1] + EPS):
                         continue
@@ -383,7 +419,10 @@ def score(by_ticker, db, n_files, log=print):
                     won = 1.0 if side == result else 0.0
                     fee = maker_fee(fees.get(snaps[0]["series"]), LOT, 1 - price) / LOT
                     tape.append((day, count * (price - won) - fee * count, count))
+                    t_p += count * (price - won) - fee * count
+                    t_n += count
                 if sim["filled"] <= EPS:
+                    mk.append((day, t_p, t_n, False, 0.0, 0.0))
                     continue
                 filled_mk += 1
                 n = sim["filled"]
@@ -392,6 +431,7 @@ def score(by_ticker, db, n_files, log=print):
                 fee = maker_fee(fees.get(snaps[0]["series"]), n, 1 - c_avg)
                 pnl = (n * c_avg if fav_won else -sim["cost"]) - fee
                 fills.append((day, pnl, n, 0.0 if fav_won else n, n * c_avg, 0 if fav_won else 1))
+                mk.append((day, t_p, t_n, True, pnl, n))
                 hold_h = max(0.0, (close - sim["first"][0]) / 3600)
                 capital += sim["cost"] * hold_h
             n_ct = sum(f[2] for f in fills)
@@ -418,6 +458,9 @@ def score(by_ticker, db, n_files, log=print):
                 if span_days > 0:
                     log(f"   per day: ${pnl / span_days:+.2f} at lot {LOT}, "
                         f"{n_ct / span_days:.0f} ct/day, avg capital locked ${capital / (span_days * 24):.2f}")
+            if fills:
+                for line in gap_lines(mk):
+                    log(line)
             if fills:
                 ds = sorted({f[0] for f in fills})
                 cut = ds[len(ds) // 2] if len(ds) > 1 else None

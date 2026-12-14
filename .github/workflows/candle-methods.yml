@@ -1,0 +1,52 @@
+name: Candle methods (edge-discovery 89)
+
+# Public Coinbase candles only. No secret is referenced anywhere in this file.
+# Pre-registration: research/candles/PREREG.md. Outputs committed under research/candles/out.
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "first candle date"
+        required: true
+        default: "2021-01-01"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: candle-methods
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore cache
+        uses: actions/cache/restore@v4
+        with:
+          path: research/candles/cache
+          key: candles-${{ github.run_id }}
+          restore-keys: candles-
+      - name: Tests
+        run: cd research/candles && python3 -m unittest -v test_candle_methods
+      - name: Run
+        run: |
+          set -o pipefail
+          mkdir -p research/candles/cache research/candles/out
+          python3 -I research/candles/candle_methods.py --fetch "${{ github.event.inputs.start }}" --score | tee research/candles/out/candle-methods.txt
+      - name: Save cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: research/candles/cache
+          key: candles-${{ github.run_id }}
+      - name: Commit outputs
+        if: always()
+        run: |
+          git config user.name "candle-methods"
+          git config user.email "actions@users.noreply.github.com"
+          git add research/candles/out
+          git commit -m "candle methods output" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i * 7)); done

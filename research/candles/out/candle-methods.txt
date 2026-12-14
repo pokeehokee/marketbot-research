@@ -1,0 +1,73 @@
+fetched 208703 bars, 0 failed requests -> /home/runner/work/marketbot-research/marketbot-research/research/candles/cache/btc15.csv.gz
+bars: 208703, 2021-01-01 to 2026-12-14
+drift baseline, share of bars closing up: H1 0.501, H2 0.499
+pass bar: >= 53% both halves, 99.29% day-bootstrap interval above 50%, >= 300 signals per half
+
+== next 15 minutes (primary)
+bollinger        PASS  hit 0.563 [0.555, 0.570]  H1 0.568 (n 12591)  H2 0.558 (n 12503)
+    above upper band           hit 0.558 n  12349  H1 0.562  H2 0.554
+    below lower band           hit 0.567 n  12745  H1 0.573  H2 0.561
+ema cross        fail  hit 0.463 [0.442, 0.483]  H1 0.461 (n 2137)  H2 0.465 (n 2016)
+    20 over 50                 hit 0.455 n   2076  H1 0.446  H2 0.465
+    20 under 50                hit 0.470 n   2077  H1 0.476  H2 0.464
+patterns         fail  hit 0.487 [0.482, 0.491]  H1 0.488 (n 37221)  H2 0.486 (n 40049)
+    bearish engulfing          hit 0.486 n  15357  H1 0.486  H2 0.486
+    bullish engulfing          hit 0.489 n  18179  H1 0.488  H2 0.490
+    doji reversal              hit 0.522 n  19520  H1 0.529  H2 0.515
+    hammer                     hit 0.491 n   2802  H1 0.485  H2 0.498
+    shooting star              hit 0.496 n   2723  H1 0.509  H2 0.484
+    three black crows          hit 0.453 n   8159  H1 0.435  H2 0.465
+    three white soldiers       hit 0.442 n  10530  H1 0.436  H2 0.447
+round break      fail  hit 0.465 [0.457, 0.473]  H1 0.459 (n 8994)  H2 0.469 (n 13670)
+    closed down through level  hit 0.461 n  11319  H1 0.454  H2 0.465
+    closed up through level    hit 0.470 n  11345  H1 0.465  H2 0.473
+round reject     fail  hit 0.490 [0.484, 0.497]  H1 0.490 (n 10790)  H2 0.490 (n 24829)
+    rejected above level       hit 0.486 n  17097  H1 0.479  H2 0.489
+    rejected below level       hit 0.494 n  18522  H1 0.500  H2 0.492
+rsi              PASS  hit 0.537 [0.527, 0.548]  H1 0.539 (n 8854)  H2 0.536 (n 8368)
+    rsi < 30                   hit 0.540 n   8186  H1 0.548  H2 0.533
+    rsi > 70                   hit 0.535 n   9036  H1 0.531  H2 0.539
+vwap             fail  hit 0.529 [0.522, 0.536]  H1 0.530 (n 24707)  H2 0.528 (n 16232)
+    1% above vwap              hit 0.525 n  21506  H1 0.528  H2 0.522
+    1% below vwap              hit 0.533 n  19433  H1 0.532  H2 0.534
+control break    info  hit 0.466 [0.458, 0.475]  H1 0.465 (n 8233)  H2 0.466 (n 13214)
+    closed down through level  hit 0.465 n  10717  H1 0.463  H2 0.466
+    closed up through level    hit 0.467 n  10730  H1 0.467  H2 0.467
+control reject   info  hit 0.506 [0.499, 0.513]  H1 0.512 (n 10924)  H2 0.504 (n 24238)
+    rejected above level       hit 0.507 n  17546  H1 0.516  H2 0.502
+    rejected below level       hit 0.506 n  17616  H1 0.508  H2 0.505
+
+== next 60 minutes (secondary, no pass)
+bollinger        info  hit 0.555 [0.544, 0.566]  H1 0.567 (n 12591)  H2 0.542 (n 12501)
+    above upper band           hit 0.548 n  12349  H1 0.554  H2 0.542
+    below lower band           hit 0.562 n  12743  H1 0.581  H2 0.543
+ema cross        info  hit 0.467 [0.445, 0.486]  H1 0.453 (n 2137)  H2 0.481 (n 2016)
+    20 over 50                 hit 0.474 n   2076  H1 0.466  H2 0.483
+    20 under 50                hit 0.459 n   2077  H1 0.441  H2 0.479
+patterns         info  hit 0.488 [0.484, 0.493]  H1 0.490 (n 37221)  H2 0.487 (n 40048)
+    bearish engulfing          hit 0.482 n  15357  H1 0.474  H2 0.489
+    bullish engulfing          hit 0.486 n  18179  H1 0.486  H2 0.487
+    doji reversal              hit 0.516 n  19519  H1 0.521  H2 0.510
+    hammer                     hit 0.498 n   2802  H1 0.513  H2 0.484
+    shooting star              hit 0.498 n   2723  H1 0.492  H2 0.504
+    three black crows          hit 0.462 n   8159  H1 0.454  H2 0.468
+    three white soldiers       hit 0.465 n  10530  H1 0.474  H2 0.457
+round break      info  hit 0.472 [0.465, 0.479]  H1 0.471 (n 8994)  H2 0.472 (n 13670)
+    closed down through level  hit 0.461 n  11319  H1 0.456  H2 0.463
+    closed up through level    hit 0.482 n  11345  H1 0.485  H2 0.481
+round reject     info  hit 0.491 [0.482, 0.500]  H1 0.481 (n 10790)  H2 0.495 (n 24828)
+    rejected above level       hit 0.489 n  17096  H1 0.480  H2 0.493
+    rejected below level       hit 0.493 n  18522  H1 0.482  H2 0.497
+rsi              info  hit 0.538 [0.522, 0.553]  H1 0.540 (n 8854)  H2 0.536 (n 8366)
+    rsi < 30                   hit 0.551 n   8184  H1 0.561  H2 0.541
+    rsi > 70                   hit 0.526 n   9036  H1 0.521  H2 0.532
+vwap             info  hit 0.536 [0.526, 0.547]  H1 0.538 (n 24707)  H2 0.535 (n 16229)
+    1% above vwap              hit 0.522 n  21506  H1 0.521  H2 0.523
+    1% below vwap              hit 0.552 n  19430  H1 0.556  H2 0.547
+control break    info  hit 0.481 [0.474, 0.488]  H1 0.482 (n 8233)  H2 0.479 (n 13212)
+    closed down through level  hit 0.465 n  10716  H1 0.463  H2 0.467
+    closed up through level    hit 0.496 n  10729  H1 0.501  H2 0.492
+control reject   info  hit 0.507 [0.498, 0.516]  H1 0.513 (n 10924)  H2 0.504 (n 24238)
+    rejected above level       hit 0.509 n  17546  H1 0.517  H2 0.505
+    rejected below level       hit 0.505 n  17616  H1 0.510  H2 0.503
+

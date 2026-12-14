@@ -42,3 +42,24 @@ The drift baseline (share of all bars that close up) is printed beside every row
 ## Stage 2 (only for a family that passes)
 Price the same signals against KXBTC15M's own window-start prices and fees on the live-tier history,
 since the market may already price a public chart signal. A stage-1 pass alone is not an edge.
+
+## Stage 2 addendum (written 2026-12-14 after stage 1, before any Kalshi price is read)
+
+Stage 1 passed two families: Bollinger and RSI. Both say BTC's next 15 minutes revert after a
+stretched close. Stage 2 asks whether Kalshi's own KXBTC15M prices already carry that.
+
+- **Markets:** every settled KXBTC15M window over the last 365 days that both tiers list, one market
+  per window: the floor nearest the Coinbase close of the bar ending at the window's open.
+- **Signal:** a Bollinger or RSI signal on the bar ending exactly at the window's open (computed
+  from Coinbase candles only up to that close, as in stage 1).
+- **Entry:** the first 1-minute Kalshi candle ending in (open, open + 120 s] with both a bid and an
+  ask. Predicted up buys YES at the ask; predicted down buys NO at 1 - YES bid. No later minute is
+  used, so the price is one a trader could have paid.
+- **Outcome:** the market's own `result`.
+- **Cost:** Kalshi's taker fee at lot 1, ceil(7 x P x (1 - P)) cents. Resting at the bid (no fee) is
+  printed as information only, because its fill is unknown.
+- **Pass, per family:** taker EV per contract above zero with the 97.5% interval (Bonferroni for
+  two families) bootstrapped by day above zero; both halves of the window positive; at least 30
+  losing windows.
+- **Also printed, not scored:** the mean YES mid at entry on up-signals, down-signals and windows
+  with no signal, which shows whether the market already prices the reversion.

@@ -5,6 +5,10 @@ name: Candle methods (edge-discovery 89)
 on:
   workflow_dispatch:
     inputs:
+      step:
+        description: "score | kalshi"
+        required: true
+        default: score
       start:
         description: "first candle date"
         required: true
@@ -20,7 +24,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 130
     steps:
       - uses: actions/checkout@v4
       - name: Restore cache
@@ -30,12 +34,17 @@ jobs:
           key: candles-${{ github.run_id }}
           restore-keys: candles-
       - name: Tests
-        run: cd research/candles && python3 -m unittest -v test_candle_methods
+        run: cd research/candles && python3 -m unittest -v test_candle_methods test_kalshi_check
       - name: Run
         run: |
           set -o pipefail
           mkdir -p research/candles/cache research/candles/out
-          python3 -I research/candles/candle_methods.py --fetch "${{ github.event.inputs.start }}" --score | tee research/candles/out/candle-methods.txt
+          if [ "${{ github.event.inputs.step }}" = kalshi ]; then
+            test -f research/candles/cache/btc15.csv.gz || python3 -I research/candles/candle_methods.py --fetch "${{ github.event.inputs.start }}"
+            timeout 6600 python3 -I research/candles/kalshi_check.py --days 365 | tee research/candles/out/kalshi-check.txt
+          else
+            python3 -I research/candles/candle_methods.py --fetch "${{ github.event.inputs.start }}" --score | tee research/candles/out/candle-methods.txt
+          fi
       - name: Save cache
         if: always()
         uses: actions/cache/save@v4

@@ -1,0 +1,6 @@
+cutoff: {'market_positions_last_updated_ts': '2026-10-15T00:00:00Z', 'market_settled_ts': '2026-10-15T00:00:00Z', 'orders_updated_ts': '2026-11-30T00:00:00Z', 'trades_created_ts': '2026-10-15T00:00:00Z'}
+KXBTC15M: 34200 settled windows with a Coinbase open price, last 365 days
+windows opening on a signal: 5517; control windows priced: 1500
+POST-HOC, NOT A PASS TEST. Base rate of YES over all windows: 0.496
+bollinger  n 4084  hit on Kalshi result 0.545 [0.529, 0.562]  before the Oct 15 cutoff 0.549 (n 3407)  after 0.524 (n 677)
+rsi        n 2826  hit on Kalshi result 0.540 [0.521, 0.562]  before the Oct 15 cutoff 0.543 (n 2325)  after 0.529 (n 501)

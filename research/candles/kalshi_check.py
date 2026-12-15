@@ -85,10 +85,32 @@ def boot_ev(rows, alpha, draws=2000, seed=20261214):
     return ev, xs[int(alpha / 2 * draws)], xs[int((1 - alpha / 2) * draws) - 1]
 
 
+def hit_only(with_sig, ms, sig, mcut, log):
+    """Post-hoc, information only: the stage-1 rule scored on KXBTC15M's own settlement."""
+    up_all = sum(1 for m in ms if m["result"] == "yes") / max(1, len(ms))
+    log(f"POST-HOC, NOT A PASS TEST. Base rate of YES over all windows: {up_all:.3f}")
+    for f in FAMS:
+        r = []
+        for m in with_sig:
+            opn = int(m["close_ts"]) - 900
+            d = sig[opn].get(f)
+            if d is None:
+                continue
+            r.append((opn // 86400, 1 if (m["result"] == "yes") == (d == 1) else 0, 1, opn >= mcut))
+        hit, lo, hi = C.boot_hit([x[:3] for x in r], ALPHA)
+        old = [x[1] for x in r if not x[3]]
+        new = [x[1] for x in r if x[3]]
+        log(f"{f:10s} n {len(r)}  hit on Kalshi result {hit:.3f} [{lo:.3f}, {hi:.3f}]  "
+            f"before the Oct 15 cutoff {sum(old) / max(1, len(old)):.3f} (n {len(old)})  "
+            f"after {sum(new) / max(1, len(new)):.3f} (n {len(new)})")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=365)
     ap.add_argument("--control", type=int, default=1500, help="no-signal windows priced for the mid")
+    ap.add_argument("--hit-only", action="store_true",
+                    help="post-hoc info: hit rate on Kalshi's own result for every signal window, no prices")
     a = ap.parse_args()
     log = lambda s: print(s, flush=True)
     bars = C.load()
@@ -105,6 +127,9 @@ def main():
     ctrl = [m for m in ms if (int(m["close_ts"]) - 900) not in sig]
     ctrl = rng.sample(ctrl, min(a.control, len(ctrl)))
     log(f"windows opening on a signal: {len(with_sig)}; control windows priced: {len(ctrl)}")
+    if a.hit_only:
+        hit_only(with_sig, ms, sig, mcut, log)
+        return
 
     def one(m):
         opn = int(m["close_ts"]) - 900

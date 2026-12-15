@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       step:
-        description: "score | kalshi"
+        description: "score | kalshi | hits"
         required: true
         default: score
       start:
@@ -39,7 +39,10 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p research/candles/cache research/candles/out
-          if [ "${{ github.event.inputs.step }}" = kalshi ]; then
+          if [ "${{ github.event.inputs.step }}" = hits ]; then
+            test -f research/candles/cache/btc15.csv.gz || python3 -I research/candles/candle_methods.py --fetch "${{ github.event.inputs.start }}"
+            python3 -I research/candles/kalshi_check.py --days 365 --hit-only | tee research/candles/out/kalshi-hits.txt
+          elif [ "${{ github.event.inputs.step }}" = kalshi ]; then
             test -f research/candles/cache/btc15.csv.gz || python3 -I research/candles/candle_methods.py --fetch "${{ github.event.inputs.start }}"
             timeout 6600 python3 -I research/candles/kalshi_check.py --days 365 | tee research/candles/out/kalshi-check.txt
           else

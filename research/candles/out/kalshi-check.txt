@@ -1,14 +1,15 @@
-cutoff: {'market_positions_last_updated_ts': '2026-10-15T00:00:00Z', 'market_settled_ts': '2026-10-15T00:00:00Z', 'orders_updated_ts': '2026-11-30T00:00:00Z', 'trades_created_ts': '2026-10-15T00:00:00Z'}
-KXBTC15M: 34199 settled windows with a Coinbase open price, last 365 days
-windows opening on a signal: 5517; control windows priced: 1500
-priced 1220, no two-sided quote in the first two minutes: 5797
+cutoff: {'market_positions_last_updated_ts': '2026-10-27T00:00:00Z', 'market_settled_ts': '2026-10-27T00:00:00Z', 'orders_updated_ts': '2026-12-06T00:00:00Z', 'trades_created_ts': '2026-10-27T00:00:00Z'}
+KXBTC15M: 6641 settled windows with a Coinbase open price, last 70 days
+windows opening on a signal: 1095; control windows priced: 1500
+priced 2063, no two-sided quote in the first two minutes: 532
+windows kept across all runs: 2063
 
-mean YES mid at entry, up signal   : 0.495 (n 589)
-mean YES mid at entry, down signal : 0.487 (n 348)
-mean YES mid at entry, no signal   : 0.493 (n 283)
+mean YES mid at entry, up signal   : 0.492 (n 543)
+mean YES mid at entry, down signal : 0.486 (n 318)
+mean YES mid at entry, no signal   : 0.495 (n 1202)
 
 pass bar: taker EV > 0 with 97.5% day-bootstrap interval above 0, both halves positive, >= 30 losing windows
-bollinger  fail  n 674  hit 0.524  taker EV -0.25c [-4.20, +3.96]  halves -2.79c / +2.40c  losses 321
-                 resting at the bid (fill unknown, info): +2.74c [-1.20, +6.95]
-rsi        fail  n 500  hit 0.530  taker EV +0.14c [-4.05, +5.49]  halves +0.02c / +0.26c  losses 235
-                 resting at the bid (fill unknown, info): +3.13c [-1.07, +8.48]
+bollinger  fail  n 619  hit 0.530  taker EV +0.43c [-3.64, +4.27]  halves -3.64c / +4.64c  losses 291
+                 resting at the bid (fill unknown, info): +3.42c [-0.65, +7.25]
+rsi        fail  n 469  hit 0.535  taker EV +1.13c [-3.70, +7.03]  halves -1.93c / +4.02c  losses 218
+                 resting at the bid (fill unknown, info): +4.12c [-0.72, +10.02]

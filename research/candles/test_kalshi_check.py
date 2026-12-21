@@ -36,5 +36,18 @@ class TestPricing(unittest.TestCase):
         self.assertEqual([m["ticker"] for m in K.pick_market(ms, {900: 104.0})], ["b"])
 
 
+class TestKeep(unittest.TestCase):
+    def test_merge_keeps_old_and_adds_new(self):
+        import tempfile
+        p = os.path.join(tempfile.mkdtemp(), "k.csv")
+        a = [({"ticker": "A", "close_ts": 1800, "result": "yes"}, (0.40, 0.42))]
+        b = [({"ticker": "B", "close_ts": 2700, "result": "no"}, (0.50, 0.52)),
+             ({"ticker": "A", "close_ts": 1800, "result": "yes"}, (0.40, 0.42))]
+        K.keep(a, lambda s: None, p)
+        out = K.keep(b, lambda s: None, p)
+        self.assertEqual(sorted(m["ticker"] for m, _ in out), ["A", "B"])
+        self.assertEqual(dict((m["ticker"], q) for m, q in out)["A"], (0.40, 0.42))
+
+
 if __name__ == "__main__":
     unittest.main()

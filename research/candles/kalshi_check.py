@@ -105,6 +105,33 @@ def hit_only(with_sig, ms, sig, mcut, log):
             f"after {sum(new) / max(1, len(new)):.3f} (n {len(new)})")
 
 
+KEEP = os.path.join(HERE, "out", "kalshi-priced.csv")
+
+
+def keep(got, log, path=KEEP):
+    """Merge this run's priced windows into a running file, so windows read while Kalshi's live
+    tier still serves bid and ask survive the cutoff moving past them. Returns the merged set."""
+    import csv
+    rows = {}
+    if os.path.exists(path):
+        with open(path) as f:
+            for r in csv.DictReader(f):
+                rows[r["ticker"]] = r
+    for m, (b, ak) in got:
+        rows[m["ticker"]] = {"ticker": m["ticker"], "close_ts": int(m["close_ts"]),
+                             "result": m["result"], "yes_bid": b, "yes_ask": ak}
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, ["ticker", "close_ts", "result", "yes_bid", "yes_ask"])
+        w.writeheader()
+        for k in sorted(rows, key=lambda k: int(rows[k]["close_ts"])):
+            w.writerow(rows[k])
+    out = [({"ticker": r["ticker"], "close_ts": int(r["close_ts"]), "result": r["result"]},
+            (float(r["yes_bid"]), float(r["yes_ask"]))) for r in rows.values()]
+    log(f"windows kept across all runs: {len(out)}\n")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=365)
@@ -143,7 +170,8 @@ def main():
                 miss += 1
             else:
                 got.append((m, e))
-    log(f"priced {len(got)}, no two-sided quote in the first two minutes: {miss}\n")
+    log(f"priced {len(got)}, no two-sided quote in the first two minutes: {miss}")
+    got = keep(got, log)
 
     mids = {"up signal": [], "down signal": [], "no signal": []}
     rows = {f: [] for f in FAMS}

@@ -3,6 +3,11 @@ name: Candle methods (edge-discovery 89)
 # Public Coinbase candles only. No secret is referenced anywhere in this file.
 # Pre-registration: research/candles/PREREG.md. Outputs committed under research/candles/out.
 on:
+  # Weekly (Devin's yes, Dec 20): re-read KXBTC15M windows while Kalshi's live tier still serves bid
+  # and ask, merged into out/kalshi-priced.csv. Re-score around 2027-01-12. A scheduled run reads
+  # nothing after 2027-01-13, so it switches itself off; delete this schedule at the re-score.
+  schedule:
+    - cron: "17 13 * * 1"
   workflow_dispatch:
     inputs:
       step:
@@ -38,13 +43,18 @@ jobs:
       - name: Run
         run: |
           set -o pipefail
+          if [ "${{ github.event_name }}" = schedule ] && [ "$(date -u +%Y%m%d)" -gt 20270113 ]; then
+            echo "past 2027-01-13: the weekly save is over, nothing read"; exit 0
+          fi
           mkdir -p research/candles/cache research/candles/out
-          if [ "${{ github.event.inputs.step }}" = hits ]; then
-            test -f research/candles/cache/btc15.csv.gz || python3 -I research/candles/candle_methods.py --fetch "${{ github.event.inputs.start }}"
+          STEP="${{ github.event.inputs.step }}"
+          if [ -z "$STEP" ]; then STEP=kalshi; fi
+          if [ "$STEP" = hits ]; then
+            test -f research/candles/cache/btc15.csv.gz || python3 -I research/candles/candle_methods.py --fetch "${{ github.event.inputs.start || '2021-01-01' }}"
             python3 -I research/candles/kalshi_check.py --days 365 --hit-only | tee research/candles/out/kalshi-hits.txt
-          elif [ "${{ github.event.inputs.step }}" = kalshi ]; then
-            test -f research/candles/cache/btc15.csv.gz || python3 -I research/candles/candle_methods.py --fetch "${{ github.event.inputs.start }}"
-            timeout 6600 python3 -I research/candles/kalshi_check.py --days 365 | tee research/candles/out/kalshi-check.txt
+          elif [ "$STEP" = kalshi ]; then
+            python3 -I research/candles/candle_methods.py --fetch "${{ github.event.inputs.start || '2021-01-01' }}"
+            timeout 6600 python3 -I research/candles/kalshi_check.py --days 70 | tee research/candles/out/kalshi-check.txt
           else
             python3 -I research/candles/candle_methods.py --fetch "${{ github.event.inputs.start }}" --score | tee research/candles/out/candle-methods.txt
           fi

@@ -1,15 +1,15 @@
-cutoff: {'market_positions_last_updated_ts': '2026-10-30T00:00:00Z', 'market_settled_ts': '2026-10-30T00:00:00Z', 'orders_updated_ts': '2026-12-07T00:00:00Z', 'trades_created_ts': '2026-10-30T00:00:00Z'}
-KXBTC15M: 6641 settled windows with a Coinbase open price, last 70 days
-windows opening on a signal: 1090; control windows priced: 1500
-priced 1966, no two-sided quote in the first two minutes: 624
-windows kept across all runs: 2923
+cutoff: {'market_positions_last_updated_ts': '2026-11-20T00:00:00Z', 'market_settled_ts': '2026-11-20T00:00:00Z', 'orders_updated_ts': '2026-12-14T00:00:00Z', 'trades_created_ts': '2026-11-20T00:00:00Z'}
+KXBTC15M: 6634 settled windows with a Coinbase open price, last 70 days
+windows opening on a signal: 1101; control windows priced: 1500
+priced 1480, no two-sided quote in the first two minutes: 1121
+windows kept across all runs: 3567
 
-mean YES mid at entry, up signal   : 0.492 (n 548)
-mean YES mid at entry, down signal : 0.486 (n 319)
-mean YES mid at entry, no signal   : 0.496 (n 2056)
+mean YES mid at entry, up signal   : 0.494 (n 592)
+mean YES mid at entry, down signal : 0.478 (n 405)
+mean YES mid at entry, no signal   : 0.496 (n 2570)
 
 pass bar: taker EV > 0 with 97.5% day-bootstrap interval above 0, both halves positive, >= 30 losing windows
-bollinger  fail  n 622  hit 0.532  taker EV +0.61c [-3.59, +4.45]  halves -3.83c / +5.20c  losses 291
-                 resting at the bid (fill unknown, info): +3.61c [-0.59, +7.44]
-rsi        fail  n 473  hit 0.539  taker EV +1.52c [-3.15, +7.58]  halves -1.98c / +4.84c  losses 218
-                 resting at the bid (fill unknown, info): +4.51c [-0.17, +10.57]
+bollinger  fail  n 705  hit 0.523  taker EV -0.95c [-4.89, +2.80]  halves -2.55c / +0.81c  losses 336
+                 resting at the bid (fill unknown, info): +2.04c [-1.89, +5.80]
+rsi        fail  n 554  hit 0.531  taker EV +0.10c [-3.98, +5.52]  halves -1.57c / +1.57c  losses 260
+                 resting at the bid (fill unknown, info): +3.09c [-0.99, +8.51]

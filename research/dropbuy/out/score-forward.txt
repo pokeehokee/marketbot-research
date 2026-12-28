@@ -1,22 +1,22 @@
-B-01F buy the 20c drop on KXBTCD, forward run, read 2026-12-27 18:40Z
+B-01F buy the 20c drop on KXBTCD, forward run, read 2026-12-28 23:37Z
 Rule: research/dropbuy/PREREG.md (frozen 2026-12-06 11:40Z). Paper only; nothing is placed.
-Coverage: 422 unskipped event-hours read, 413 settled, 27986 markets with candles, 0 without, 0 without spot
+Coverage: 447 unskipped event-hours read, 438 settled, 29694 markets with candles, 0 without, 0 without spot
 Window check: the furthest triggering strike sat $1546 from spot at C-3000 (fetch window $3500)  ok
-Triggers 802, entered 802, no ask 0
+Triggers 843, entered 843, no ask 0
 
-VERDICT: FAIL (full-window estimate at or below zero)
-Losing prints 125 (need 30), settle-days 22 (need 14), prints 317, deadline 2027-01-31
-Full window: -0.01c/ct [-4.04, +4.01] over 317 prints
+VERDICT: FAIL (full-window interval touches zero; a half's interval touches zero; loss ratio not under 0.9)
+Losing prints 130 (need 30), settle-days 23 (need 14), prints 336, deadline 2027-01-31
+Full window: +0.09c/ct [-3.78, +3.96] over 336 prints
 H1 (before 2026-12-16): +0.13c/ct [-5.13, +5.39] over 150 prints
-H2 (from 2026-12-18):   -0.53c/ct [-7.57, +6.52] over 137 prints
-Loss ratio (lost contracts / implied at the price paid): 0.96 (PASS needs < 0.9)
-Total $-0.84 on 5614 contracts, 545/802 won, 36.5 entries per settle-day, mean entry 0.665
-DSR (reported, not gating): 0.006 at N 91, 0.000 at N 1474
+H2 (from 2026-12-18):   -0.22c/ct [-6.61, +6.16] over 156 prints
+Loss ratio (lost contracts / implied at the price paid): 0.95 (PASS needs < 0.9)
+Total $+5.45 on 5901 contracts, 573/843 won, 36.7 entries per settle-day, mean entry 0.664
+DSR (reported, not gating): 0.008 at N 91, 0.000 at N 1474
 
 Sensitivities (reported, not gating):
-  entry at the trigger candle's own ask: +1.62c/ct [-2.53, +5.77] over 317 prints
-  entry at the worst ask in the entry minute: -7.71c/ct [-11.88, -3.54] over 317 prints
-  tape-backed entries: 797 of 802 read (99%); on those alone -0.11c/ct [-4.10, +3.89] over 317 prints
-  calm vs wild (60-min realised vol at trigger, split at median 0.68%):
-    calm 401: -2.06c/ct [-7.39, +3.26] over 214 prints
-    wild 401: +2.03c/ct [-3.65, +7.71] over 134 prints
+  entry at the trigger candle's own ask: +1.63c/ct [-2.36, +5.62] over 336 prints
+  entry at the worst ask in the entry minute: -7.66c/ct [-11.68, -3.65] over 336 prints
+  tape-backed entries: 838 of 843 read (99%); on those alone +0.01c/ct [-3.84, +3.85] over 336 prints
+  calm vs wild (60-min realised vol at trigger, split at median 0.67%):
+    calm 422: -2.28c/ct [-7.41, +2.84] over 226 prints
+    wild 421: +2.47c/ct [-2.99, +7.94] over 139 prints
